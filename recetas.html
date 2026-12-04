@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las Fraguas · Recetas</title>
+<meta name="description" content="Recetario Las Fraguas: 50 recetas con carne de cerdo para cocinar en casa. Comida mexicana, oriental e internacional.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/258a93fe93.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Faustina";src:url(assets/fonts/c657858992.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Faustina";src:url(assets/fonts/fa998b7a8d.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Liter";src:url(assets/fonts/bf97c0bc1b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* Layout: revista de comida — tipografía condensada gigante, fotos recortadas encima del texto, campos de color de marca a sangre, índice editorial */
+:root{
+  --papel:#FFFFFF;
+  --tinta:#15120F;
+  --tinta-2:#5B544D;
+  --linea:#15120F;
+  --suave:#EFEBE6;
+  --flama:#F2962B;
+  --brasa:#D2452A;
+  --negro:#15120F;
+  --sobre-negro:#F4EFE9;
+  --wa:#1FA855;
+  --f-cond:"Archivo", "Arial Narrow", Impact, sans-serif;
+  --f-serif:"Faustina", Georgia, "Times New Roman", serif;
+  --f-texto:"Liter", "Helvetica Neue", Arial, sans-serif;
+  --f-ui:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --papel:#12100E; --tinta:#F4EFE9; --tinta-2:#ADA49A; --linea:#F4EFE9; --suave:#1E1B18; --negro:#080706; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --papel:#12100E; --tinta:#F4EFE9; --tinta-2:#ADA49A; --linea:#F4EFE9; --suave:#1E1B18; --negro:#080706; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.55;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--papel)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flama);outline-offset:3px}
+.w{max-width:1320px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.cond{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
+.serif{font-family:var(--f-serif);font-weight:500;font-style:italic;letter-spacing:-.005em}
+.label,.btn,.lnk,.top,.desc a,.indice th,.campo label,.info a,.ficha span,.cuatro small{font-family:var(--f-ui)}
+.label{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+section{scroll-margin-top:70px}
+
+/* Barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--papel);border-bottom:1.5px solid var(--linea)}
+.top .w{display:flex;align-items:center;gap:28px;padding-block:10px}
+.top img{height:38px;display:block}
+.top nav{display:flex;gap:26px;margin-left:auto}
+.top nav a,.top .tel{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.top nav a:hover{color:var(--brasa)}
+.top .tel{background:var(--tinta);color:var(--papel);padding:.65em 1.1em;border-radius:999px;white-space:nowrap}
+@media (max-width:900px){.top nav{display:none}.top .tel{margin-left:auto}}
+
+/* Portada */
+.hero{position:relative;padding-block:18px 56px;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;border-bottom:1.5px solid var(--linea);padding-bottom:12px}
+.titulo{position:relative;margin-top:clamp(36px,5vw,64px);--fs:clamp(5.5rem,17vw,15rem);--sz:clamp(78px,9.6vw,158px)}
+.titulo h1{font-size:var(--fs);position:relative;z-index:1}
+.titulo h1 span{display:block}
+.titulo h1 .b{color:var(--brasa)}
+.titulo .plato{position:absolute;z-index:2;left:calc(var(--fs) * 3.45 + 16px);top:-12%;height:124%}
+.titulo .corte{display:block;height:100%;width:auto;transform:rotate(10deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.28));animation:cae 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cae{from{transform:translateY(-30px) rotate(20deg)}to{transform:rotate(10deg)}}
+.titulo h1 .l1{position:relative;width:max-content}
+.titulo .sello{position:absolute;z-index:3;left:calc(var(--sz) * -0.4);top:11%;width:var(--sz);height:var(--sz);letter-spacing:0;border-radius:50%;background:var(--flama);color:#15120F;display:grid;place-items:center;text-align:center;font-family:var(--f-cond);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:1;font-size:calc(var(--sz) * .118);transform:rotate(-12deg);animation:gira 18s linear infinite}
+@keyframes gira{to{transform:rotate(348deg)}}
+.bajo{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-top:34px;align-items:center}
+.bajo .serif{font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.08;font-style:italic}
+.bajo p.txt{color:var(--tinta-2);max-width:32em}
+.acc{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--tinta);color:var(--papel);text-decoration:none;font-weight:700;padding:.95em 1.5em;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--brasa);color:#fff}
+.lnk{font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.lnk:hover{color:var(--brasa)}
+@media (max-width:760px){
+  .titulo .plato{left:auto;right:0;top:-12%;height:76%}
+  .titulo .corte{transform:rotate(16deg);animation:none}
+  .titulo .sello{left:calc(var(--sz) * -1.12);top:2%}
+  .bajo{grid-template-columns:1fr;gap:18px;margin-top:48px}
+}
+
+/* Cinta */
+
+/* Portada oscura (mismo fondo que la sección Crackling) */
+body::before{background:var(--negro)}
+.top{background:var(--negro);color:var(--sobre-negro);border-bottom:1px solid rgba(244,239,233,.14)}
+.top nav a:hover{color:var(--flama)}
+.top .tel{background:var(--flama);color:#15120F}
+.hero{background:var(--negro);color:var(--sobre-negro);isolation:isolate}
+.hero .meta{border-bottom-color:rgba(244,239,233,.3);color:#C9BFB4}
+.hero .fondo{position:absolute;left:50%;top:clamp(90px,14vw,190px);transform:translateX(-50%);font-size:clamp(9rem,36vw,32rem);color:transparent;-webkit-text-stroke:2px rgba(242,150,43,.5);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
+.hero .w{position:relative;z-index:1}
+.hero .titulo h1 .l1{color:var(--sobre-negro)}
+.hero .titulo h1 .b{color:var(--flama)}
+.hero .titulo .sello{background:none;border-radius:0;width:calc(var(--sz) * 1.18);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.hero .titulo .corte{filter:drop-shadow(0 30px 40px rgba(0,0,0,.65))}
+.hero .bajo p.txt{color:#C9BFB4}
+.hero .bajo{margin-top:clamp(48px,8vw,120px)}
+.hero .btn{background:var(--flama);color:#15120F}
+.hero .btn:hover{background:#fff;color:#15120F}
+.hero .lnk:hover{color:var(--flama)}
+.cinta{background:var(--brasa);color:#15120F;overflow:hidden;border-block:0}
+.cinta .pista{display:flex;width:max-content;animation:corre 26s linear infinite}
+.cinta span{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,3.4vw,2.6rem);padding:.35em 0;white-space:nowrap}
+.cinta i{font-style:normal;color:#fff;margin:0 .6em}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* Manifiesto */
+.manif{background:var(--flama);color:#15120F;padding-block:48px 80px}
+.manif .label{display:block;margin-bottom:26px}
+.manif blockquote{margin:0;font-family:var(--f-serif);font-style:italic;font-weight:500;letter-spacing:-.015em;font-size:clamp(2.1rem,5.4vw,5rem);line-height:1.02;max-width:16ch;text-wrap:balance}
+.manif blockquote em{color:#fff}
+.galeria{overflow:hidden;margin-block:48px 56px}
+.galeria .pista{display:flex;gap:16px;width:max-content;animation:desliza 40s linear infinite}
+.galeria:hover .pista{animation-play-state:paused}
+.galeria img{height:clamp(180px,22vw,300px);width:auto;aspect-ratio:4/3;object-fit:cover;display:block;flex:none}
+.galeria img.alta{aspect-ratio:3/4}
+@keyframes desliza{to{transform:translateX(calc(-50% - 8px))}}
+.cuatro{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0;border-top:2px solid #15120F}
+.cuatro div{padding:14px 14px 0 0;border-right:2px solid #15120F}
+.cuatro div:last-child{border-right:0}
+.cuatro b{display:block;font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(1.7rem,3.6vw,3rem);line-height:.9}
+.cuatro small{font-size:.85rem;font-weight:500}
+.cuatro div+div{padding-left:14px}
+@media (max-width:700px){.cuatro{grid-template-columns:1fr 1fr}.cuatro div:nth-child(2){border-right:0}.cuatro div:nth-child(3){padding-left:0}.cuatro div:nth-child(n+3){border-top:2px solid #15120F;margin-top:14px}}
+
+/* Compromiso */
+.comp{padding-block:48px 100px}
+.comp .rej{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.comp .izq{grid-column:2/6}
+.comp .der{grid-column:6/12}
+.comp h2{font-size:clamp(3.4rem,8vw,7.5rem)}
+.comp .der p{font-size:1.12rem;color:var(--tinta-2)}
+.comp .der p+p{margin-top:16px}
+.comp .der p:first-child::first-letter{font-family:var(--f-serif);font-weight:700;font-style:italic;float:left;font-size:5.2rem;line-height:.8;padding:6px 10px 0 0;color:var(--brasa)}
+.cita{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.45rem,2.6vw,2.1rem);line-height:1.08;margin-top:30px;color:var(--tinta)}
+.pil{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1.5px solid var(--linea)}
+.pil div{padding:22px 26px 0 0}
+.pil div+div{border-left:1.5px solid var(--linea);padding-left:26px}
+.pil h3{font-family:var(--f-cond);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:1.6rem;line-height:1;margin-bottom:10px}
+.pil p{color:var(--tinta-2);font-size:.97rem}
+@media (max-width:860px){.comp .izq,.comp .der{grid-column:1/-1;padding-left:0}.pil{grid-template-columns:1fr}.pil div+div{border-left:0;padding-left:0;border-top:1.5px solid var(--linea);margin-top:22px}}
+
+/* Proceso */
+.proc{padding-block:100px 36px}
+.proc .cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-bottom:1.5px solid var(--linea);padding-bottom:16px}
+.proc .cab h2{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,3.3vw,2.6rem);line-height:1}
+.proc ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:p}
+.proc li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;counter-increment:p;min-width:0}
+.proc li .ico{height:clamp(96px,10vw,140px);display:flex;align-items:flex-end;justify-content:center;margin-bottom:14px}
+.proc li .ico img{max-height:100%;max-width:100%;width:auto;display:block;transition:transform .3s}
+.proc li:hover .ico img{transform:translateY(-6px)}
+.proc li::before{content:counter(p,decimal-leading-zero);order:1;font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:1.05rem;color:var(--brasa)}
+.proc li .ico{order:0}.proc li h3{order:2}.proc li p{order:3}
+.proc li h3{font-size:clamp(1.9rem,3vw,2.8rem)}
+.proc li p{color:var(--tinta-2);max-width:22em;font-size:.98rem}
+@media (max-width:860px){.proc ol{grid-template-columns:1fr 1fr;row-gap:48px}}
+@media (max-width:420px){.proc ol{grid-template-columns:1fr}}
+
+/* Chicharrón */
+.chi{background:var(--negro);color:var(--sobre-negro);padding-block:90px 100px;position:relative;overflow:hidden}
+.chi .fondo{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:clamp(7rem,27vw,26rem);color:transparent;-webkit-text-stroke:2px rgba(242,150,43,.55);white-space:nowrap;pointer-events:none;user-select:none}
+.chi .rej{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.chi .prod{position:relative;min-width:0;padding:30px 0 20px}
+.chi .prod img{position:relative;display:block;width:min(520px,86%);height:auto;transform:rotate(-9deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.st{position:absolute;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-cond);font-stretch:70%;font-weight:900;text-transform:uppercase;font-size:1.35rem;line-height:.95;text-align:center}
+.st.n{background:var(--flama);color:#15120F;right:8%;top:0;transform:rotate(10deg)}
+.st.a{background:var(--brasa);color:#fff;right:24%;bottom:0;transform:rotate(-8deg);font-size:1.1rem}
+.st.sn{background:#15120F;color:var(--flama);border:2px solid var(--flama);right:0;top:42%;transform:rotate(6deg);font-size:1.1rem}
+.chi h2{font-size:clamp(3.6rem,8vw,7rem);color:var(--flama)}
+.chi h2 small{display:block;color:var(--sobre-negro);font-size:.42em;letter-spacing:.02em;margin-bottom:6px}
+.chi .txt{margin-top:22px;color:#C9BFB4;max-width:30em;font-size:1.08rem}
+.ficha{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:30px;border-top:1px solid rgba(244,239,233,.3)}
+.ficha div{padding:12px 26px 0 0}
+.ficha div+div{padding-left:26px;border-left:1px solid rgba(244,239,233,.3)}
+.ficha b{display:block;font-family:var(--f-cond);font-stretch:62%;font-weight:900;font-size:2.2rem;line-height:1;text-transform:uppercase}
+.ficha span{font-size:.8rem;color:#ADA49A}
+.chi .btn{background:var(--flama);color:#15120F;margin-top:30px}
+.chi .btn:hover{background:#fff}
+.fotos{position:relative;display:grid;grid-template-columns:5fr 4fr;gap:20px;margin-top:80px;align-items:start}
+.fotos figure{margin:0;min-width:0}
+.fotos img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.fotos figure:last-child{margin-top:90px}
+.fotos figure:last-child img{aspect-ratio:4/5}
+.fotos figcaption{font-family:var(--f-serif);font-style:italic;font-size:1.1rem;margin-top:10px;color:#C9BFB4}
+@media (max-width:860px){.chi .rej{grid-template-columns:1fr}.chi .prod{padding:10px 0 30px;max-width:460px;margin:0 auto}.chi .prod img{width:78%}.st{width:92px;height:92px;font-size:1.05rem}.fotos{grid-template-columns:1fr 1fr;margin-top:50px}.fotos figure:last-child{margin-top:50px}.ficha div{padding-right:14px}.ficha div+div{padding-left:14px}.ficha b{font-size:1.7rem}}
+
+/* Productos */
+.prods{padding-block:36px 100px}
+.prods .cab{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+.prods h2{font-size:clamp(3.4rem,8vw,7.5rem)}
+.prods .rej{display:grid;grid-template-columns:7fr 5fr;gap:44px}
+.temporada{position:relative;margin:0;min-width:0}
+.temporada img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block}
+.temporada figcaption{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1.5px solid var(--linea);margin-top:14px;padding-top:12px;flex-wrap:wrap}
+.temporada figcaption b{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:1}
+.temporada figcaption span{font-family:var(--f-serif);font-style:italic;font-size:1.1rem}
+.temporada .tag{position:absolute;top:16px;left:16px;background:var(--brasa);color:#fff;padding:.4em .8em}
+.indice{min-width:0}
+.indice table{width:100%;border-collapse:collapse}
+.indice th{text-align:left;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:0 0 10px;border-bottom:1.5px solid var(--linea)}
+.indice td{padding:16px 0;border-bottom:1.5px solid var(--linea);vertical-align:baseline}
+.indice td:first-child{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.3rem;line-height:1;width:48%}
+.indice td:last-child{font-family:var(--f-serif);font-style:italic;font-size:1.05rem;color:var(--tinta-2)}
+.desc{display:grid;gap:0;margin-top:34px}
+.desc a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;padding:16px 0;border-bottom:1.5px solid var(--linea);font-weight:700;font-size:1.1rem}
+.desc a span{font-weight:400;color:var(--tinta-2);font-size:.85rem}
+.desc a:hover{color:var(--brasa)}
+.nota{font-size:.82rem;color:var(--tinta-2);margin-top:14px}
+@media (max-width:860px){.prods .rej{grid-template-columns:1fr}}
+
+/* Mayoreo */
+.may{background:var(--brasa);color:#fff;padding-block:90px}
+.may h2{font-size:clamp(3.6rem,10vw,9.5rem)}
+.may .giros{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.45rem,2.9vw,2.5rem);line-height:1.15;margin-top:30px;max-width:24ch}
+.may .giros i{font-style:normal;color:#15120F}
+.may .pie{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:44px;border-top:2px solid #fff;padding-top:20px}
+.may p{max-width:34em;color:#FFE6DB}
+.may .btn{background:#fff;color:var(--brasa)}
+.may .btn:hover{background:#15120F;color:#fff}
+
+/* Contacto */
+.con{padding-block:100px 80px}
+.con h2{font-size:clamp(4.4rem,15vw,14rem)}
+.con .num{display:inline-block;font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.8rem,4.4vw,3.8rem);line-height:1;margin-top:14px;text-decoration:none;border-bottom:3px solid var(--flama)}
+.con .num:hover{color:var(--brasa)}
+.con .rej{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;margin-top:60px}
+form{display:grid;gap:22px;min-width:0}
+.campo{display:grid;gap:4px}
+.campo label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:1.15rem;color:var(--tinta);background:transparent;border:0;border-bottom:1.5px solid var(--linea);padding:.5em 0;width:100%;border-radius:0}
+.campo select option{color:#15120F}
+.campo textarea{min-height:90px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-bottom:3px solid var(--brasa)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+form .btn{justify-self:start;background:var(--wa);color:#fff}
+form .nt{font-size:.85rem;color:var(--tinta-2)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:30px 26px;align-content:start;min-width:0}
+.info div{border-top:1.5px solid var(--linea);padding-top:12px}
+.info .label{display:block;margin-bottom:8px}
+.info p{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.info a{font-weight:700;color:var(--tinta)}
+.info .redes{display:flex;gap:12px}
+.info .redes a{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--linea);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.info .redes a:hover{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.info .redes svg{width:22px;height:22px}
+@media (max-width:860px){.con .rej{grid-template-columns:1fr}.dos{grid-template-columns:1fr}}
+@media (max-width:440px){.info{grid-template-columns:1fr}}
+
+/* Puntos de venta */
+.pv{padding-block:20px 90px}
+.pv .cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.pv h2{font-size:clamp(3rem,7vw,6.4rem)}
+.pv .cab p{max-width:30em;color:var(--tinta-2)}
+.pv .mapa{position:relative;display:block;border:1.5px solid var(--linea);overflow:hidden;text-decoration:none}
+.pv .mapa img{display:block;width:100%;height:clamp(260px,38vw,520px);object-fit:cover;object-position:28% 50%;transition:transform .6s}
+.pv .mapa:hover img{transform:scale(1.03)}
+.pv .mapa .ver{position:absolute;left:18px;bottom:18px;background:var(--negro);color:#F4EFE9;font-family:var(--f-ui);font-weight:700;padding:.9em 1.3em;border-radius:999px}
+.pv .mapa:hover .ver{background:var(--brasa)}
+
+/* Pie */
+footer{border-top:1.5px solid var(--linea);padding-block:28px 40px;overflow:hidden}
+footer .marca{font-size:clamp(3rem,17.5vw,17rem);color:transparent;-webkit-text-stroke:1.5px var(--tinta);white-space:nowrap;text-align:center}
+footer .pieinfo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:22px;font-size:.85rem;color:var(--tinta-2)}
+footer .pieinfo span:last-child{text-align:right}
+footer .pielogo img{height:clamp(56px,6vw,78px);width:auto;display:block}
+@media (max-width:640px){footer .pieinfo{grid-template-columns:1fr;justify-items:center;text-align:center}footer .pieinfo span:last-child{text-align:center}footer .pielogo{order:-1}}
+
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.wa svg{width:30px;height:30px}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.5V14h2.7v8h3.3Z"/></symbol>
+</svg>
+<!--NAV-->
+<header class="top">
+  <div class="w">
+    <a href="index.html" aria-label="Las Fraguas, inicio"><img src="assets/img/logo.png" alt="Grupo Agroalimentario Las Fraguas"></a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="productos.html">Tienda</a>
+      <a href="mayoreo.html">Mayoreo</a>
+      <a href="#inicio" aria-current="page" style="color:var(--flama)">Recetas</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <a class="tel" href="https://wa.me/524499117676" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    <button type="button" class="hambur" id="hambur" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span></button>
+  </div>
+  <div class="menu-movil" id="menu-movil" role="navigation" aria-label="Menú">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="productos.html">Tienda</a>
+      <a href="mayoreo.html">Mayoreo</a>
+      <a href="#inicio" aria-current="page" style="color:var(--flama)">Recetas</a>
+      <a href="index.html#contacto">Contacto</a>
+    <a class="mm-wa" href="https://wa.me/524499117676" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+  </div>
+</header>
+<style>
+.top .tel{display:inline-flex;align-items:center;gap:8px}
+.top .tel svg{width:18px;height:18px}
+.hambur{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(244,239,233,.35);background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.hambur span{display:block;width:20px;height:2px;background:#F4EFE9;border-radius:2px;transition:transform .3s,opacity .2s}
+.hambur[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hambur[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hambur[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.top .menu-movil{display:none}
+@media (max-width:900px){
+  .top nav[aria-label="Principal"]{display:none}
+  .top .tel{margin-left:auto;padding:.6em 1em}
+  .hambur{display:flex}
+  .top .menu-movil{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:var(--negro);border-bottom:1px solid rgba(244,239,233,.14);padding:8px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s ease,opacity .25s,visibility .35s}
+  .top .menu-movil.on{max-height:80vh;opacity:1;visibility:visible}
+  .menu-movil a{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:1;text-decoration:none;color:#F4EFE9;padding:12px 0;border-bottom:1px solid rgba(244,239,233,.12)}
+  .menu-movil a[aria-current]{color:var(--flama)!important}
+  .menu-movil .mm-wa{margin-top:16px;border:0;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-family:var(--f-ui);font-stretch:normal;font-weight:700;text-transform:none;font-size:1rem;background:var(--wa);color:#fff;padding:.85em 1.3em;border-radius:999px}
+  .menu-movil .mm-wa svg{width:20px;height:20px}
+}
+@media (max-width:400px){.top .tel{font-size:0;gap:0;padding:0;width:46px;height:46px;justify-content:center}.top .tel svg{width:22px;height:22px}}
+</style>
+<script>
+(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+function arriba(){var h=location.hash.replace('#','');var el=h&&h!=='inicio'&&document.getElementById(h);if(el){el.scrollIntoView()}else{window.scrollTo(0,0)}}
+arriba();window.addEventListener('load',arriba);window.addEventListener('pageshow',arriba);setTimeout(arriba,60);})();
+</script>
+<script>
+(function(){var b=document.getElementById('hambur'),m=document.getElementById('menu-movil');if(!b)return;
+function set(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
+b.addEventListener('click',function(){set(!m.classList.contains('on'))});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+<!--/NAV-->
+<style>
+.rhero{background:var(--flama);color:#15120F;position:relative;overflow:hidden;padding-block:64px 70px;isolation:isolate}
+.rhero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.rhero .label{display:block;margin-bottom:14px}
+.rhero h1{font-family:var(--f-serif);font-style:italic;font-weight:600;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1;letter-spacing:-.015em;text-wrap:balance}
+.rhero h1 b{color:#fff;font-weight:800}
+.rhero p{margin-top:18px;font-size:1.1rem;max-width:32em}
+.rhero .platos{position:relative;height:clamp(220px,28vw,360px)}
+.rhero .platos img{position:absolute;width:58%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid #fff;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.rhero .platos img:nth-child(1){right:0;top:0}
+.rhero .platos img:nth-child(2){left:4%;bottom:-6%;width:46%}
+@media (max-width:760px){.rhero .w{grid-template-columns:1fr}.rhero .platos{height:240px;max-width:360px}}
+.rcat{padding-block:44px 90px}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.rbar .num{font-size:1.05rem;color:var(--tinta-2)}
+.rbar .num b{color:var(--tinta)}
+.rfil{display:flex;flex-wrap:wrap;gap:8px}
+.rfil button{font-family:var(--f-ui);font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:.75em 1.2em;border-radius:999px;border:1.5px solid var(--brasa);background:transparent;color:var(--brasa);cursor:pointer;transition:background .2s,color .2s}
+.rfil button:hover{background:color-mix(in srgb,var(--brasa) 12%,transparent)}
+.rfil button[aria-pressed="true"]{background:var(--brasa);color:#fff}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rc{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rc:focus-visible{outline:3px solid var(--flama);outline-offset:4px}
+.rc-img{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--suave);border-radius:6px}
+.rc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.rc:hover .rc-img img{transform:scale(1.05)}
+.rc-img em{position:absolute;left:12px;top:12px;font-style:normal;font-family:var(--f-ui);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(21,18,15,.78);color:#F4EFE9;padding:.4em .75em;border-radius:999px}
+.rc-nom{font-family:var(--f-serif);font-size:1.45rem;line-height:1.1;color:var(--tinta)}
+.rc-nom b{font-weight:800}
+.rc:hover .rc-nom{color:var(--brasa)}
+.rc-meta{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--tinta-2)}
+.rc-meta svg{width:16px;height:16px;color:var(--brasa)}
+@media (max-width:900px){.rgrid{grid-template-columns:1fr 1fr;gap:20px}}
+@media (max-width:520px){.rgrid{grid-template-columns:1fr}}
+/* Visor */
+.rv{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.rv.on{opacity:1;visibility:visible}
+.rv-velo{position:absolute;inset:0;background:rgba(10,8,6,.72);backdrop-filter:blur(4px)}
+.rv-caja{position:relative;background:var(--papel);color:var(--tinta);border-radius:16px;width:min(1080px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(16px) scale(.98);transition:transform .3s}
+.rv.on .rv-caja{transform:none}
+.rv-top{display:flex;align-items:center;gap:12px;padding:14px 16px 14px 22px;border-bottom:1.5px solid var(--linea)}
+.rv-top h2{font-family:var(--f-serif);font-weight:400;font-size:1.35rem;line-height:1.1;flex:1;min-width:0}
+.rv-top h2 b{font-weight:800}
+.rv-btn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--linea);background:transparent;color:var(--tinta);display:grid;place-items:center;cursor:pointer;flex:none}
+.rv-btn:hover:not(:disabled){background:var(--tinta);color:var(--papel)}
+.rv-btn:disabled{opacity:.3;cursor:default}
+.rv-btn svg{width:18px;height:18px}
+.rv-hojas{overflow:auto;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--suave)}
+.rv-hojas img{width:100%;height:auto;display:block;border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.15);background:#fff;aspect-ratio:397/609}
+@media (max-width:760px){.rv-hojas{grid-template-columns:1fr;padding:12px}.rv-top h2{font-size:1.1rem}}
+body.rv-abierto{overflow:hidden}
+</style>
+
+<main id="inicio">
+  <section class="rhero">
+    <div class="w">
+      <div>
+        <span class="label">Recetario Las Fraguas · Cocina en casa</span>
+        <h1>Hazlo jugoso, sabroso y <b>100% cerdo</b></h1>
+        <p>50 recetas para sacarle provecho a cada corte: desde un fondo de cerdo hasta cochinita pibil, curry tai o filete mignon.</p>
+      </div>
+      <div class="platos" aria-hidden="true"><img src="assets/recetas/t041.webp" alt=""><img src="assets/recetas/t009.webp" alt=""></div>
+    </div>
+  </section>
+
+  <section class="rcat">
+    <div class="w">
+      <div class="rbar">
+        <span class="num" id="r-num"><b>50</b> recetas</span>
+        <div class="rfil" role="group" aria-label="Filtrar recetas">
+          <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-f="mexicana" aria-pressed="false">Mexicana</button>
+          <button type="button" data-f="oriental" aria-pressed="false">Oriental</button>
+          <button type="button" data-f="internacional" aria-pressed="false">Internacional</button>
+          <button type="button" data-f="basicos" aria-pressed="false">Básicos</button>
+        </div>
+      </div>
+      <div class="rgrid" id="r-grid">
+        <button type="button" class="rc" data-i="0" data-c="basicos">
+          <span class="rc-img"><img src="assets/recetas/t001.webp" alt="" loading="lazy"><em>Básicos</em></span>
+          <span class="rc-nom">Fondo de <b>Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>120 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="1" data-c="basicos">
+          <span class="rc-img"><img src="assets/recetas/t003.webp" alt="" loading="lazy"><em>Básicos</em></span>
+          <span class="rc-nom">Verduras <b>Encurtidas</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="2" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t007.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Espinazo <b>de Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>120 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="3" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t009.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Albóndigas <b>de Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="4" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t011.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Frijol <b>con Puerco</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="5" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t013.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Espinazo de Cerdo <b>en salsa verde con verdolagas</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="6" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t015.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Carne seca <b>de Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="7" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t017.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Salpicón <b>de Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="8" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t019.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Arrachera de Cerdo <b>con guacamole y pico de gallo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="9" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t021.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Lengua de Cerdo <b>en escabeche</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>40 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="10" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t023.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Lengua de Cerdo <b>con salsa de jitomate y cerveza</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="11" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t025.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Tacos <b>de Lengua</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="12" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t027.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Pork Belly <b>como chicharrón con guacamole</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="13" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t029.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Pork Belly <b>en chicharrón sobre mole</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="14" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t031.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Chamorro <b>Pibil</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>180 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="15" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t033.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Pierna de Puerco <b>en salsa de pasilla y naranja</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>40 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="16" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t035.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Tetela de Carnitas <b>sobre mole</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>40 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="17" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t037.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Frijoles <b>con Veneno</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="18" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t041.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Cochinita <b>Pibil</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>120 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="19" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t043.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Trocito con calabacitas <b>elote y poblano</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="20" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t045.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Pozolillo <b>de Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>120 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="21" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t047.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Bolitas de masa y Cerdo <b>con caldillo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="22" data-c="mexicana">
+          <span class="rc-img"><img src="assets/recetas/t049.webp" alt="" loading="lazy"><em>mexicana</em></span>
+          <span class="rc-nom">Morrones rellenos <b>de picadillo de cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="23" data-c="oriental">
+          <span class="rc-img"><img src="assets/recetas/t053.webp" alt="" loading="lazy"><em>oriental</em></span>
+          <span class="rc-nom">Curry Tai <b>de Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="24" data-c="oriental">
+          <span class="rc-img"><img src="assets/recetas/t055.webp" alt="" loading="lazy"><em>oriental</em></span>
+          <span class="rc-nom">Yakimeshi <b>de Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>45 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="25" data-c="oriental">
+          <span class="rc-img"><img src="assets/recetas/t057.webp" alt="" loading="lazy"><em>oriental</em></span>
+          <span class="rc-nom">Salteado <b>Oriental</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="26" data-c="oriental">
+          <span class="rc-img"><img src="assets/recetas/t059.webp" alt="" loading="lazy"><em>oriental</em></span>
+          <span class="rc-nom">Egg Foo Young <b>de Cerdo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="27" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t063.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Pork <b>Burgers</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>40 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="28" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t065.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Chuleta con pesto <b>de romero y ajo</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>40 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="29" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t067.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Estofado <b>Alsaciano</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="30" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t069.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Tortitas de molida de puerco <b>con caldillo de jitomate y menta</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="31" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t071.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Albondigón <b>en salsa agridulce</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="32" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t073.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Milanesa <b>Parmesana</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>40 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="33" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t075.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Milanesa <b>Napolitana</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="34" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t077.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Chamorro horneado <b>al vino tinto</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>180 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="35" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t079.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Chamorro de Cerdo <b>sobre lentejas</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>180 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="36" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t081.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Chamorro Adobado <b>con verduras encurtidas</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>180 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="37" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t083.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Chamorro de Cerdo <b>con queso azul y mermelada de cebolla</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="38" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t085.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Matambre de Cerdo enrollado <b>con ciruelas pasas y salsa de vino tinto</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>120 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="39" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t087.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Chamorro a la Alemana <b>sobre col morada</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>180 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="40" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t089.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Tomahawk de Cerdo <b>con col morada y puré de manzana</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="41" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t091.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Filete mignon de Cerdo <b>con salsa de higos</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="42" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t093.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Filete mignon de Cerdo <b>con cebollas caramelizadas al chipotle y jamón serrano</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="43" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t095.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Sopa de cebolla <b>a la Alemana</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="44" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t097.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Filete mignon con Queso <b>azul y peras</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="45" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t099.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Filete de Cerdo <b>con mole de ponche</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>60 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="46" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t101.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Filete de Cerdo <b>sobre salsa de ciruela</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>45 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="47" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t103.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Filete mignon de Cerdo <b>con adobo y verduras encurtidas</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="48" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t105.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Baby Back Ribs de Cerdo <b>con salsa BBQ de guayaba</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        <button type="button" class="rc" data-i="49" data-c="internacional">
+          <span class="rc-img"><img src="assets/recetas/t107.webp" alt="" loading="lazy"><em>internacional</em></span>
+          <span class="rc-nom">Filete mignon de Cerdo <b>con salsa de mostaza</b></span>
+          <span class="rc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>90 min · 6 personas</span>
+        </button>
+        
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="rv" id="rv" role="dialog" aria-modal="true" aria-labelledby="rv-tit" aria-hidden="true">
+  <div class="rv-velo" data-cerrar></div>
+  <div class="rv-caja">
+    <div class="rv-top">
+      <h2 id="rv-tit"></h2>
+      <button type="button" class="rv-btn" id="rv-ant" aria-label="Receta anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="rv-btn" id="rv-sig" aria-label="Receta siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="rv-btn" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="rv-hojas" id="rv-hojas"><img alt="" id="rv-p1"><img alt="" id="rv-p2"></div>
+  </div>
+</div>
+<script>
+var RECETAS=[{"p": 1, "a": "Fondo de", "b": "Cerdo", "c": "basicos", "t": 120}, {"p": 3, "a": "Verduras", "b": "Encurtidas", "c": "basicos", "t": 60}, {"p": 7, "a": "Espinazo", "b": "de Cerdo", "c": "mexicana", "t": 120}, {"p": 9, "a": "Albóndigas", "b": "de Cerdo", "c": "mexicana", "t": 60}, {"p": 11, "a": "Frijol", "b": "con Puerco", "c": "mexicana", "t": 60}, {"p": 13, "a": "Espinazo de Cerdo", "b": "en salsa verde con verdolagas", "c": "mexicana", "t": 60}, {"p": 15, "a": "Carne seca", "b": "de Cerdo", "c": "mexicana", "t": 60}, {"p": 17, "a": "Salpicón", "b": "de Cerdo", "c": "mexicana", "t": 60}, {"p": 19, "a": "Arrachera de Cerdo", "b": "con guacamole y pico de gallo", "c": "mexicana", "t": 30}, {"p": 21, "a": "Lengua de Cerdo", "b": "en escabeche", "c": "mexicana", "t": 40}, {"p": 23, "a": "Lengua de Cerdo", "b": "con salsa de jitomate y cerveza", "c": "mexicana", "t": 60}, {"p": 25, "a": "Tacos", "b": "de Lengua", "c": "mexicana", "t": 90}, {"p": 27, "a": "Pork Belly", "b": "como chicharrón con guacamole", "c": "mexicana", "t": 90}, {"p": 29, "a": "Pork Belly", "b": "en chicharrón sobre mole", "c": "mexicana", "t": 90}, {"p": 31, "a": "Chamorro", "b": "Pibil", "c": "mexicana", "t": 180}, {"p": 33, "a": "Pierna de Puerco", "b": "en salsa de pasilla y naranja", "c": "mexicana", "t": 40}, {"p": 35, "a": "Tetela de Carnitas", "b": "sobre mole", "c": "mexicana", "t": 40}, {"p": 37, "a": "Frijoles", "b": "con Veneno", "c": "mexicana", "t": 60}, {"p": 41, "a": "Cochinita", "b": "Pibil", "c": "mexicana", "t": 120}, {"p": 43, "a": "Trocito con calabacitas", "b": "elote y poblano", "c": "mexicana", "t": 60}, {"p": 45, "a": "Pozolillo", "b": "de Cerdo", "c": "mexicana", "t": 120}, {"p": 47, "a": "Bolitas de masa y Cerdo", "b": "con caldillo", "c": "mexicana", "t": 60}, {"p": 49, "a": "Morrones rellenos", "b": "de picadillo de cerdo", "c": "mexicana", "t": 90}, {"p": 53, "a": "Curry Tai", "b": "de Cerdo", "c": "oriental", "t": 60}, {"p": 55, "a": "Yakimeshi", "b": "de Cerdo", "c": "oriental", "t": 45}, {"p": 57, "a": "Salteado", "b": "Oriental", "c": "oriental", "t": 30}, {"p": 59, "a": "Egg Foo Young", "b": "de Cerdo", "c": "oriental", "t": 60}, {"p": 63, "a": "Pork", "b": "Burgers", "c": "internacional", "t": 40}, {"p": 65, "a": "Chuleta con pesto", "b": "de romero y ajo", "c": "internacional", "t": 40}, {"p": 67, "a": "Estofado", "b": "Alsaciano", "c": "internacional", "t": 90}, {"p": 69, "a": "Tortitas de molida de puerco", "b": "con caldillo de jitomate y menta", "c": "internacional", "t": 60}, {"p": 71, "a": "Albondigón", "b": "en salsa agridulce", "c": "internacional", "t": 90}, {"p": 73, "a": "Milanesa", "b": "Parmesana", "c": "internacional", "t": 40}, {"p": 75, "a": "Milanesa", "b": "Napolitana", "c": "internacional", "t": 60}, {"p": 77, "a": "Chamorro horneado", "b": "al vino tinto", "c": "internacional", "t": 180}, {"p": 79, "a": "Chamorro de Cerdo", "b": "sobre lentejas", "c": "internacional", "t": 180}, {"p": 81, "a": "Chamorro Adobado", "b": "con verduras encurtidas", "c": "internacional", "t": 180}, {"p": 83, "a": "Chamorro de Cerdo", "b": "con queso azul y mermelada de cebolla", "c": "internacional", "t": 30}, {"p": 85, "a": "Matambre de Cerdo enrollado", "b": "con ciruelas pasas y salsa de vino tinto", "c": "internacional", "t": 120}, {"p": 87, "a": "Chamorro a la Alemana", "b": "sobre col morada", "c": "internacional", "t": 180}, {"p": 89, "a": "Tomahawk de Cerdo", "b": "con col morada y puré de manzana", "c": "internacional", "t": 60}, {"p": 91, "a": "Filete mignon de Cerdo", "b": "con salsa de higos", "c": "internacional", "t": 60}, {"p": 93, "a": "Filete mignon de Cerdo", "b": "con cebollas caramelizadas al chipotle y jamón serrano", "c": "internacional", "t": 30}, {"p": 95, "a": "Sopa de cebolla", "b": "a la Alemana", "c": "internacional", "t": 60}, {"p": 97, "a": "Filete mignon con Queso", "b": "azul y peras", "c": "internacional", "t": 60}, {"p": 99, "a": "Filete de Cerdo", "b": "con mole de ponche", "c": "internacional", "t": 60}, {"p": 101, "a": "Filete de Cerdo", "b": "sobre salsa de ciruela", "c": "internacional", "t": 45}, {"p": 103, "a": "Filete mignon de Cerdo", "b": "con adobo y verduras encurtidas", "c": "internacional", "t": 90}, {"p": 105, "a": "Baby Back Ribs de Cerdo", "b": "con salsa BBQ de guayaba", "c": "internacional", "t": 90}, {"p": 107, "a": "Filete mignon de Cerdo", "b": "con salsa de mostaza", "c": "internacional", "t": 90}];
+(function(){
+  var grid=document.getElementById('r-grid'),cards=[].slice.call(grid.querySelectorAll('.rc')),num=document.getElementById('r-num');
+  var rv=document.getElementById('rv'),tit=document.getElementById('rv-tit'),p1=document.getElementById('rv-p1'),p2=document.getElementById('rv-p2'),hojas=document.getElementById('rv-hojas');
+  var ant=document.getElementById('rv-ant'),sig=document.getElementById('rv-sig'),vis=cards.slice(),pos=0,last=null;
+  function pad(n){return ('00'+n).slice(-3)}
+  document.querySelectorAll('.rfil button').forEach(function(b){b.addEventListener('click',function(){
+    var f=b.dataset.f; document.querySelectorAll('.rfil button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    vis=[]; cards.forEach(function(c){var ok=f==='todas'||c.dataset.c===f; c.hidden=!ok; if(ok)vis.push(c)});
+    num.innerHTML='<b>'+vis.length+'</b> recetas';
+  })});
+  function mostrar(k){
+    pos=k; var r=RECETAS[+vis[k].dataset.i];
+    tit.innerHTML=''; tit.append(r.a+' '); var b=document.createElement('b'); b.textContent=r.b; tit.append(b);
+    p1.src='assets/recetas/p'+pad(r.p)+'.webp'; p1.alt=r.a+' '+r.b+': ingredientes';
+    p2.src='assets/recetas/p'+pad(r.p+1)+'.webp'; p2.alt=r.a+' '+r.b+': elaboración';
+    hojas.scrollTop=0; ant.disabled=k===0; sig.disabled=k===vis.length-1;
+  }
+  function abrir(c){last=c; mostrar(vis.indexOf(c)); rv.classList.add('on'); rv.setAttribute('aria-hidden','false'); document.body.classList.add('rv-abierto'); rv.querySelector('[data-cerrar].rv-btn').focus();}
+  function cerrar(){rv.classList.remove('on'); rv.setAttribute('aria-hidden','true'); document.body.classList.remove('rv-abierto'); if(last)last.focus();}
+  cards.forEach(function(c){c.addEventListener('click',function(){abrir(c)})});
+  rv.querySelectorAll('[data-cerrar]').forEach(function(e){e.addEventListener('click',cerrar)});
+  ant.addEventListener('click',function(){if(pos>0)mostrar(pos-1)});
+  sig.addEventListener('click',function(){if(pos<vis.length-1)mostrar(pos+1)});
+  document.addEventListener('keydown',function(e){ if(!rv.classList.contains('on'))return;
+    if(e.key==='Escape')cerrar(); if(e.key==='ArrowRight'&&pos<vis.length-1)mostrar(pos+1); if(e.key==='ArrowLeft'&&pos>0)mostrar(pos-1); });
+})();
+</script>
+
+<footer>
+  <div class="w">
+    <div class="marca cond" aria-hidden="true">Las Fraguas</div>
+    <div class="pieinfo"><span>© 2026 Grupo Agroalimentario Las Fraguas</span><a class="pielogo" href="#inicio" aria-label="Las Fraguas, ir arriba"><img src="assets/img/logo.png" alt="Grupo Agroalimentario Las Fraguas"></a><span>Aguascalientes, México</span></div>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/524499117676?text=Hola%20Las%20Fraguas%2C%20quiero%20informes" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+</body>
+</html>

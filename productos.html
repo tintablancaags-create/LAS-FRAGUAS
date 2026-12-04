@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las Fraguas · Tienda</title>
+<meta name="description" content="Tienda en línea Las Fraguas: productos empacados de cerdo y Chicharrón Crackling para tiendas y negocios en Aguascalientes.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/258a93fe93.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Faustina";src:url(assets/fonts/c657858992.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Faustina";src:url(assets/fonts/fa998b7a8d.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Liter";src:url(assets/fonts/bf97c0bc1b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* Layout: revista de comida — tipografía condensada gigante, fotos recortadas encima del texto, campos de color de marca a sangre, índice editorial */
+:root{
+  --papel:#FFFFFF;
+  --tinta:#15120F;
+  --tinta-2:#5B544D;
+  --linea:#15120F;
+  --suave:#EFEBE6;
+  --flama:#F2962B;
+  --brasa:#D2452A;
+  --negro:#15120F;
+  --sobre-negro:#F4EFE9;
+  --wa:#1FA855;
+  --f-cond:"Archivo", "Arial Narrow", Impact, sans-serif;
+  --f-serif:"Faustina", Georgia, "Times New Roman", serif;
+  --f-texto:"Liter", "Helvetica Neue", Arial, sans-serif;
+  --f-ui:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --papel:#12100E; --tinta:#F4EFE9; --tinta-2:#ADA49A; --linea:#F4EFE9; --suave:#1E1B18; --negro:#080706; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --papel:#12100E; --tinta:#F4EFE9; --tinta-2:#ADA49A; --linea:#F4EFE9; --suave:#1E1B18; --negro:#080706; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.55;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--papel)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flama);outline-offset:3px}
+.w{max-width:1320px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.cond{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
+.serif{font-family:var(--f-serif);font-weight:500;font-style:italic;letter-spacing:-.005em}
+.label,.btn,.lnk,.top,.desc a,.indice th,.campo label,.info a,.ficha span,.cuatro small{font-family:var(--f-ui)}
+.label{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+section{scroll-margin-top:70px}
+
+/* Barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--papel);border-bottom:1.5px solid var(--linea)}
+.top .w{display:flex;align-items:center;gap:28px;padding-block:10px}
+.top img{height:38px;display:block}
+.top nav{display:flex;gap:26px;margin-left:auto}
+.top nav a,.top .tel{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.top nav a:hover{color:var(--brasa)}
+.top .tel{background:var(--tinta);color:var(--papel);padding:.65em 1.1em;border-radius:999px;white-space:nowrap}
+@media (max-width:900px){.top nav{display:none}.top .tel{margin-left:auto}}
+
+/* Portada */
+.hero{position:relative;padding-block:18px 56px;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;border-bottom:1.5px solid var(--linea);padding-bottom:12px}
+.titulo{position:relative;margin-top:clamp(36px,5vw,64px);--fs:clamp(5.5rem,17vw,15rem);--sz:clamp(78px,9.6vw,158px)}
+.titulo h1{font-size:var(--fs);position:relative;z-index:1}
+.titulo h1 span{display:block}
+.titulo h1 .b{color:var(--brasa)}
+.titulo .plato{position:absolute;z-index:2;left:calc(var(--fs) * 3.45 + 16px);top:-12%;height:124%}
+.titulo .corte{display:block;height:100%;width:auto;transform:rotate(10deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.28));animation:cae 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cae{from{transform:translateY(-30px) rotate(20deg)}to{transform:rotate(10deg)}}
+.titulo h1 .l1{position:relative;width:max-content}
+.titulo .sello{position:absolute;z-index:3;left:calc(var(--sz) * -0.4);top:11%;width:var(--sz);height:var(--sz);letter-spacing:0;border-radius:50%;background:var(--flama);color:#15120F;display:grid;place-items:center;text-align:center;font-family:var(--f-cond);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:1;font-size:calc(var(--sz) * .118);transform:rotate(-12deg);animation:gira 18s linear infinite}
+@keyframes gira{to{transform:rotate(348deg)}}
+.bajo{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-top:34px;align-items:center}
+.bajo .serif{font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.08;font-style:italic}
+.bajo p.txt{color:var(--tinta-2);max-width:32em}
+.acc{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--tinta);color:var(--papel);text-decoration:none;font-weight:700;padding:.95em 1.5em;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--brasa);color:#fff}
+.lnk{font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.lnk:hover{color:var(--brasa)}
+@media (max-width:760px){
+  .titulo .plato{left:auto;right:0;top:-12%;height:76%}
+  .titulo .corte{transform:rotate(16deg);animation:none}
+  .titulo .sello{left:calc(var(--sz) * -1.12);top:2%}
+  .bajo{grid-template-columns:1fr;gap:18px;margin-top:48px}
+}
+
+/* Cinta */
+
+/* Portada oscura (mismo fondo que la sección Crackling) */
+body::before{background:var(--negro)}
+.top{background:var(--negro);color:var(--sobre-negro);border-bottom:1px solid rgba(244,239,233,.14)}
+.top nav a:hover{color:var(--flama)}
+.top .tel{background:var(--flama);color:#15120F}
+.hero{background:var(--negro);color:var(--sobre-negro);isolation:isolate}
+.hero .meta{border-bottom-color:rgba(244,239,233,.3);color:#C9BFB4}
+.hero .fondo{position:absolute;left:50%;top:clamp(90px,14vw,190px);transform:translateX(-50%);font-size:clamp(9rem,36vw,32rem);color:transparent;-webkit-text-stroke:2px rgba(242,150,43,.5);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
+.hero .w{position:relative;z-index:1}
+.hero .titulo h1 .l1{color:var(--sobre-negro)}
+.hero .titulo h1 .b{color:var(--flama)}
+.hero .titulo .sello{background:none;border-radius:0;width:calc(var(--sz) * 1.18);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.hero .titulo .corte{filter:drop-shadow(0 30px 40px rgba(0,0,0,.65))}
+.hero .bajo p.txt{color:#C9BFB4}
+.hero .bajo{margin-top:clamp(48px,8vw,120px)}
+.hero .btn{background:var(--flama);color:#15120F}
+.hero .btn:hover{background:#fff;color:#15120F}
+.hero .lnk:hover{color:var(--flama)}
+.cinta{background:var(--brasa);color:#15120F;overflow:hidden;border-block:0}
+.cinta .pista{display:flex;width:max-content;animation:corre 26s linear infinite}
+.cinta span{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,3.4vw,2.6rem);padding:.35em 0;white-space:nowrap}
+.cinta i{font-style:normal;color:#fff;margin:0 .6em}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* Manifiesto */
+.manif{background:var(--flama);color:#15120F;padding-block:48px 80px}
+.manif .label{display:block;margin-bottom:26px}
+.manif blockquote{margin:0;font-family:var(--f-serif);font-style:italic;font-weight:500;letter-spacing:-.015em;font-size:clamp(2.1rem,5.4vw,5rem);line-height:1.02;max-width:16ch;text-wrap:balance}
+.manif blockquote em{color:#fff}
+.galeria{overflow:hidden;margin-block:48px 56px}
+.galeria .pista{display:flex;gap:16px;width:max-content;animation:desliza 40s linear infinite}
+.galeria:hover .pista{animation-play-state:paused}
+.galeria img{height:clamp(180px,22vw,300px);width:auto;aspect-ratio:4/3;object-fit:cover;display:block;flex:none}
+.galeria img.alta{aspect-ratio:3/4}
+@keyframes desliza{to{transform:translateX(calc(-50% - 8px))}}
+.cuatro{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0;border-top:2px solid #15120F}
+.cuatro div{padding:14px 14px 0 0;border-right:2px solid #15120F}
+.cuatro div:last-child{border-right:0}
+.cuatro b{display:block;font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(1.7rem,3.6vw,3rem);line-height:.9}
+.cuatro small{font-size:.85rem;font-weight:500}
+.cuatro div+div{padding-left:14px}
+@media (max-width:700px){.cuatro{grid-template-columns:1fr 1fr}.cuatro div:nth-child(2){border-right:0}.cuatro div:nth-child(3){padding-left:0}.cuatro div:nth-child(n+3){border-top:2px solid #15120F;margin-top:14px}}
+
+/* Compromiso */
+.comp{padding-block:48px 100px}
+.comp .rej{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.comp .izq{grid-column:2/6}
+.comp .der{grid-column:6/12}
+.comp h2{font-size:clamp(3.4rem,8vw,7.5rem)}
+.comp .der p{font-size:1.12rem;color:var(--tinta-2)}
+.comp .der p+p{margin-top:16px}
+.comp .der p:first-child::first-letter{font-family:var(--f-serif);font-weight:700;font-style:italic;float:left;font-size:5.2rem;line-height:.8;padding:6px 10px 0 0;color:var(--brasa)}
+.cita{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.45rem,2.6vw,2.1rem);line-height:1.08;margin-top:30px;color:var(--tinta)}
+.pil{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1.5px solid var(--linea)}
+.pil div{padding:22px 26px 0 0}
+.pil div+div{border-left:1.5px solid var(--linea);padding-left:26px}
+.pil h3{font-family:var(--f-cond);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:1.6rem;line-height:1;margin-bottom:10px}
+.pil p{color:var(--tinta-2);font-size:.97rem}
+@media (max-width:860px){.comp .izq,.comp .der{grid-column:1/-1;padding-left:0}.pil{grid-template-columns:1fr}.pil div+div{border-left:0;padding-left:0;border-top:1.5px solid var(--linea);margin-top:22px}}
+
+/* Proceso */
+.proc{padding-block:100px 36px}
+.proc .cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-bottom:1.5px solid var(--linea);padding-bottom:16px}
+.proc .cab h2{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,3.3vw,2.6rem);line-height:1}
+.proc ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:p}
+.proc li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;counter-increment:p;min-width:0}
+.proc li .ico{height:clamp(96px,10vw,140px);display:flex;align-items:flex-end;justify-content:center;margin-bottom:14px}
+.proc li .ico img{max-height:100%;max-width:100%;width:auto;display:block;transition:transform .3s}
+.proc li:hover .ico img{transform:translateY(-6px)}
+.proc li::before{content:counter(p,decimal-leading-zero);order:1;font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:1.05rem;color:var(--brasa)}
+.proc li .ico{order:0}.proc li h3{order:2}.proc li p{order:3}
+.proc li h3{font-size:clamp(1.9rem,3vw,2.8rem)}
+.proc li p{color:var(--tinta-2);max-width:22em;font-size:.98rem}
+@media (max-width:860px){.proc ol{grid-template-columns:1fr 1fr;row-gap:48px}}
+@media (max-width:420px){.proc ol{grid-template-columns:1fr}}
+
+/* Chicharrón */
+.chi{background:var(--negro);color:var(--sobre-negro);padding-block:90px 100px;position:relative;overflow:hidden}
+.chi .fondo{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:clamp(7rem,27vw,26rem);color:transparent;-webkit-text-stroke:2px rgba(242,150,43,.55);white-space:nowrap;pointer-events:none;user-select:none}
+.chi .rej{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.chi .prod{position:relative;min-width:0;padding:30px 0 20px}
+.chi .prod img{position:relative;display:block;width:min(520px,86%);height:auto;transform:rotate(-9deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.st{position:absolute;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-cond);font-stretch:70%;font-weight:900;text-transform:uppercase;font-size:1.35rem;line-height:.95;text-align:center}
+.st.n{background:var(--flama);color:#15120F;right:8%;top:0;transform:rotate(10deg)}
+.st.a{background:var(--brasa);color:#fff;right:24%;bottom:0;transform:rotate(-8deg);font-size:1.1rem}
+.st.sn{background:#15120F;color:var(--flama);border:2px solid var(--flama);right:0;top:42%;transform:rotate(6deg);font-size:1.1rem}
+.chi h2{font-size:clamp(3.6rem,8vw,7rem);color:var(--flama)}
+.chi h2 small{display:block;color:var(--sobre-negro);font-size:.42em;letter-spacing:.02em;margin-bottom:6px}
+.chi .txt{margin-top:22px;color:#C9BFB4;max-width:30em;font-size:1.08rem}
+.ficha{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:30px;border-top:1px solid rgba(244,239,233,.3)}
+.ficha div{padding:12px 26px 0 0}
+.ficha div+div{padding-left:26px;border-left:1px solid rgba(244,239,233,.3)}
+.ficha b{display:block;font-family:var(--f-cond);font-stretch:62%;font-weight:900;font-size:2.2rem;line-height:1;text-transform:uppercase}
+.ficha span{font-size:.8rem;color:#ADA49A}
+.chi .btn{background:var(--flama);color:#15120F;margin-top:30px}
+.chi .btn:hover{background:#fff}
+.fotos{position:relative;display:grid;grid-template-columns:5fr 4fr;gap:20px;margin-top:80px;align-items:start}
+.fotos figure{margin:0;min-width:0}
+.fotos img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.fotos figure:last-child{margin-top:90px}
+.fotos figure:last-child img{aspect-ratio:4/5}
+.fotos figcaption{font-family:var(--f-serif);font-style:italic;font-size:1.1rem;margin-top:10px;color:#C9BFB4}
+@media (max-width:860px){.chi .rej{grid-template-columns:1fr}.chi .prod{padding:10px 0 30px;max-width:460px;margin:0 auto}.chi .prod img{width:78%}.st{width:92px;height:92px;font-size:1.05rem}.fotos{grid-template-columns:1fr 1fr;margin-top:50px}.fotos figure:last-child{margin-top:50px}.ficha div{padding-right:14px}.ficha div+div{padding-left:14px}.ficha b{font-size:1.7rem}}
+
+/* Productos */
+.prods{padding-block:36px 100px}
+.prods .cab{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+.prods h2{font-size:clamp(3.4rem,8vw,7.5rem)}
+.prods .rej{display:grid;grid-template-columns:7fr 5fr;gap:44px}
+.temporada{position:relative;margin:0;min-width:0}
+.temporada img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block}
+.temporada figcaption{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1.5px solid var(--linea);margin-top:14px;padding-top:12px;flex-wrap:wrap}
+.temporada figcaption b{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:1}
+.temporada figcaption span{font-family:var(--f-serif);font-style:italic;font-size:1.1rem}
+.temporada .tag{position:absolute;top:16px;left:16px;background:var(--brasa);color:#fff;padding:.4em .8em}
+.indice{min-width:0}
+.indice table{width:100%;border-collapse:collapse}
+.indice th{text-align:left;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:0 0 10px;border-bottom:1.5px solid var(--linea)}
+.indice td{padding:16px 0;border-bottom:1.5px solid var(--linea);vertical-align:baseline}
+.indice td:first-child{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.3rem;line-height:1;width:48%}
+.indice td:last-child{font-family:var(--f-serif);font-style:italic;font-size:1.05rem;color:var(--tinta-2)}
+.desc{display:grid;gap:0;margin-top:34px}
+.desc a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;padding:16px 0;border-bottom:1.5px solid var(--linea);font-weight:700;font-size:1.1rem}
+.desc a span{font-weight:400;color:var(--tinta-2);font-size:.85rem}
+.desc a:hover{color:var(--brasa)}
+.nota{font-size:.82rem;color:var(--tinta-2);margin-top:14px}
+@media (max-width:860px){.prods .rej{grid-template-columns:1fr}}
+
+/* Mayoreo */
+.may{background:var(--brasa);color:#fff;padding-block:90px}
+.may h2{font-size:clamp(3.6rem,10vw,9.5rem)}
+.may .giros{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.45rem,2.9vw,2.5rem);line-height:1.15;margin-top:30px;max-width:24ch}
+.may .giros i{font-style:normal;color:#15120F}
+.may .pie{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:44px;border-top:2px solid #fff;padding-top:20px}
+.may p{max-width:34em;color:#FFE6DB}
+.may .btn{background:#fff;color:var(--brasa)}
+.may .btn:hover{background:#15120F;color:#fff}
+
+/* Contacto */
+.con{padding-block:100px 80px}
+.con h2{font-size:clamp(4.4rem,15vw,14rem)}
+.con .num{display:inline-block;font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.8rem,4.4vw,3.8rem);line-height:1;margin-top:14px;text-decoration:none;border-bottom:3px solid var(--flama)}
+.con .num:hover{color:var(--brasa)}
+.con .rej{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;margin-top:60px}
+form{display:grid;gap:22px;min-width:0}
+.campo{display:grid;gap:4px}
+.campo label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:1.15rem;color:var(--tinta);background:transparent;border:0;border-bottom:1.5px solid var(--linea);padding:.5em 0;width:100%;border-radius:0}
+.campo select option{color:#15120F}
+.campo textarea{min-height:90px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-bottom:3px solid var(--brasa)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+form .btn{justify-self:start;background:var(--wa);color:#fff}
+form .nt{font-size:.85rem;color:var(--tinta-2)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:30px 26px;align-content:start;min-width:0}
+.info div{border-top:1.5px solid var(--linea);padding-top:12px}
+.info .label{display:block;margin-bottom:8px}
+.info p{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.info a{font-weight:700;color:var(--tinta)}
+.info .redes{display:flex;gap:12px}
+.info .redes a{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--linea);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.info .redes a:hover{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.info .redes svg{width:22px;height:22px}
+@media (max-width:860px){.con .rej{grid-template-columns:1fr}.dos{grid-template-columns:1fr}}
+@media (max-width:440px){.info{grid-template-columns:1fr}}
+
+/* Puntos de venta */
+.pv{padding-block:20px 90px}
+.pv .cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.pv h2{font-size:clamp(3rem,7vw,6.4rem)}
+.pv .cab p{max-width:30em;color:var(--tinta-2)}
+.pv .mapa{position:relative;display:block;border:1.5px solid var(--linea);overflow:hidden;text-decoration:none}
+.pv .mapa img{display:block;width:100%;height:clamp(260px,38vw,520px);object-fit:cover;object-position:28% 50%;transition:transform .6s}
+.pv .mapa:hover img{transform:scale(1.03)}
+.pv .mapa .ver{position:absolute;left:18px;bottom:18px;background:var(--negro);color:#F4EFE9;font-family:var(--f-ui);font-weight:700;padding:.9em 1.3em;border-radius:999px}
+.pv .mapa:hover .ver{background:var(--brasa)}
+
+/* Pie */
+footer{border-top:1.5px solid var(--linea);padding-block:28px 40px;overflow:hidden}
+footer .marca{font-size:clamp(3rem,17.5vw,17rem);color:transparent;-webkit-text-stroke:1.5px var(--tinta);white-space:nowrap;text-align:center}
+footer .pieinfo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:22px;font-size:.85rem;color:var(--tinta-2)}
+footer .pieinfo span:last-child{text-align:right}
+footer .pielogo img{height:clamp(56px,6vw,78px);width:auto;display:block}
+@media (max-width:640px){footer .pieinfo{grid-template-columns:1fr;justify-items:center;text-align:center}footer .pieinfo span:last-child{text-align:center}footer .pielogo{order:-1}}
+
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.wa svg{width:30px;height:30px}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.5V14h2.7v8h3.3Z"/></symbol>
+</svg>
+<!--NAV-->
+<header class="top">
+  <div class="w">
+    <a href="index.html" aria-label="Las Fraguas, inicio"><img src="assets/img/logo.png" alt="Grupo Agroalimentario Las Fraguas"></a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="#inicio" aria-current="page" style="color:var(--flama)">Tienda</a>
+      <a href="mayoreo.html">Mayoreo</a>
+      <a href="recetas.html">Recetas</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <a class="tel" href="https://wa.me/524499117676" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    <button type="button" class="hambur" id="hambur" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span></button>
+  </div>
+  <div class="menu-movil" id="menu-movil" role="navigation" aria-label="Menú">
+      <a href="index.html">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="#inicio" aria-current="page" style="color:var(--flama)">Tienda</a>
+      <a href="mayoreo.html">Mayoreo</a>
+      <a href="recetas.html">Recetas</a>
+      <a href="index.html#contacto">Contacto</a>
+    <a class="mm-wa" href="https://wa.me/524499117676" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+  </div>
+</header>
+<style>
+.top .tel{display:inline-flex;align-items:center;gap:8px}
+.top .tel svg{width:18px;height:18px}
+.hambur{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(244,239,233,.35);background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.hambur span{display:block;width:20px;height:2px;background:#F4EFE9;border-radius:2px;transition:transform .3s,opacity .2s}
+.hambur[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hambur[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hambur[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.top .menu-movil{display:none}
+@media (max-width:900px){
+  .top nav[aria-label="Principal"]{display:none}
+  .top .tel{margin-left:auto;padding:.6em 1em}
+  .hambur{display:flex}
+  .top .menu-movil{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:var(--negro);border-bottom:1px solid rgba(244,239,233,.14);padding:8px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s ease,opacity .25s,visibility .35s}
+  .top .menu-movil.on{max-height:80vh;opacity:1;visibility:visible}
+  .menu-movil a{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:1;text-decoration:none;color:#F4EFE9;padding:12px 0;border-bottom:1px solid rgba(244,239,233,.12)}
+  .menu-movil a[aria-current]{color:var(--flama)!important}
+  .menu-movil .mm-wa{margin-top:16px;border:0;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-family:var(--f-ui);font-stretch:normal;font-weight:700;text-transform:none;font-size:1rem;background:var(--wa);color:#fff;padding:.85em 1.3em;border-radius:999px}
+  .menu-movil .mm-wa svg{width:20px;height:20px}
+}
+@media (max-width:400px){.top .tel{font-size:0;gap:0;padding:0;width:46px;height:46px;justify-content:center}.top .tel svg{width:22px;height:22px}}
+</style>
+<script>
+(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+function arriba(){var h=location.hash.replace('#','');var el=h&&h!=='inicio'&&document.getElementById(h);if(el){el.scrollIntoView()}else{window.scrollTo(0,0)}}
+arriba();window.addEventListener('load',arriba);window.addEventListener('pageshow',arriba);setTimeout(arriba,60);})();
+</script>
+<script>
+(function(){var b=document.getElementById('hambur'),m=document.getElementById('menu-movil');if(!b)return;
+function set(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
+b.addEventListener('click',function(){set(!m.classList.contains('on'))});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+<!--/NAV-->
+<style>
+.phero{background:var(--negro);color:var(--sobre-negro);position:relative;overflow:hidden;padding-block:56px 64px;isolation:isolate}
+.phero .fondo{position:absolute;left:50%;top:30px;transform:translateX(-50%);font-size:clamp(7rem,26vw,24rem);color:transparent;-webkit-text-stroke:2px rgba(242,150,43,.4);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
+.phero .w{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.phero .label{color:var(--flama)}
+.phero h1{font-size:clamp(4.4rem,10.5vw,10rem);margin-top:14px;color:var(--flama)}
+.phero .serif{font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.18;margin-top:20px;max-width:24em}
+.phero .arte{position:relative;min-width:0;display:flex;justify-content:center}
+.phero .arte img.linea{width:100%;max-width:600px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}
+.phero .pila{position:relative;width:100%;max-width:600px}
+.phero .arte img.sello{position:absolute;width:23%;left:43%;top:-3%;animation:gira 18s linear infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+@media (max-width:860px){.phero .w{grid-template-columns:1fr}.phero .arte{max-width:460px;margin-top:10px}}
+.banda .w.foto-may{display:block;margin-bottom:44px}
+.banda .foto-may img{width:100%;height:auto;display:block;filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
+.banda{background:var(--brasa);color:#fff;padding-block:70px}
+.banda .w{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.banda h2{font-size:clamp(2.8rem,6.5vw,6rem)}
+.banda p{color:#FFE6DB;margin-top:14px;max-width:32em}
+.banda .btn{background:#fff;color:var(--brasa);margin-top:24px}
+.banda .btn:hover{background:#15120F;color:#fff}
+.banda .desc a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:2px solid rgba(255,255,255,.5);text-decoration:none;font-family:var(--f-ui);font-weight:700;font-size:1.2rem;color:#fff}
+.banda .desc a:first-child{border-top:2px solid rgba(255,255,255,.5)}
+.banda .desc a span{font-weight:500;font-size:.85rem;color:#FFE6DB}
+.banda .desc a:hover{color:#15120F}
+@media (max-width:860px){.banda .w{grid-template-columns:1fr}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tienda{padding-block:48px 80px;scroll-margin-top:70px}
+/* Modo casa / negocio */
+.t-modo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.t-modo .label{color:var(--tinta-2)}
+.t-sw{display:inline-flex;background:var(--suave);border-radius:999px;padding:5px;gap:4px;flex-wrap:wrap}
+.t-sw button{all:unset;cursor:pointer;padding:.65em 1.3em;border-radius:999px;display:flex;flex-direction:column;line-height:1.15;transition:background .2s,color .2s}
+.t-sw button b{font-family:var(--f-ui);font-weight:700;font-size:.95rem}
+.t-sw button small{font-size:.74rem;color:var(--tinta-2)}
+.t-sw button[aria-pressed="true"]{background:var(--brasa);color:#fff}
+.t-sw button[aria-pressed="true"] small{color:#FFE2D6}
+.t-sw button:focus-visible{outline:3px solid var(--flama);outline-offset:2px}
+/* Barra */
+.t-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1.5px solid var(--linea);padding-bottom:18px}
+.t-fil{display:flex;flex-wrap:wrap;gap:8px}
+.t-fil button{font-family:var(--f-ui);font-weight:700;font-size:.82rem;padding:.65em 1.1em;border-radius:999px;border:1.5px solid var(--linea);background:transparent;color:var(--tinta);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.t-fil button:hover{border-color:var(--brasa);color:var(--brasa)}
+.t-fil button[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.t-tools{display:flex;gap:10px;flex-wrap:wrap}
+.t-buscar{display:flex;align-items:center;gap:8px;border:1.5px solid var(--linea);border-radius:999px;padding:0 14px;background:var(--papel)}
+.t-buscar svg{width:18px;height:18px;color:var(--tinta-2);flex:none}
+.t-buscar input{border:0;background:transparent;font:inherit;font-size:.95rem;color:var(--tinta);padding:.6em 0;width:170px;outline:none}
+.t-orden select{font:inherit;font-size:.92rem;color:var(--tinta);background:var(--papel);border:1.5px solid var(--linea);border-radius:999px;padding:.6em 1em}
+.t-num{margin:14px 0 22px;font-size:.92rem;color:var(--tinta-2)}
+.t-nota{font-style:italic}
+/* Grid */
+.t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pc{display:flex;flex-direction:column;background:var(--papel);border:1.5px solid var(--linea);border-radius:16px;overflow:hidden;min-width:0;transition:box-shadow .25s,transform .25s}
+.pc:hover{box-shadow:0 14px 34px rgba(21,18,15,.12);transform:translateY(-3px)}
+.pc-img{all:unset;cursor:pointer;position:relative;display:grid;place-items:center;aspect-ratio:1;background:#F6F1EA;padding:16px;overflow:hidden}
+.pc-img:focus-visible{outline:3px solid var(--flama);outline-offset:-3px}
+.pc-img img.foto{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.16));transition:transform .4s}
+.pc-img img.foto.cover{width:calc(100% + 32px);height:calc(100% + 32px);max-width:none;max-height:none;object-fit:cover;filter:none}
+.pc:hover .pc-img img.foto{transform:scale(1.05)}
+.etq{width:62%;height:84%;background:#F4ECDD;border:6px solid #1C1A19;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:8px;text-align:center;color:#15120F}
+.etq img{width:66%}
+.etq b{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:1.05rem;line-height:.95}
+.etq i{font-family:var(--f-serif);font-size:.7rem;color:var(--brasa)}
+.pend{position:absolute;left:10px;bottom:8px;font-family:var(--f-ui);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#8D847A}
+.nuevo{position:absolute;top:12px;left:12px;background:var(--brasa);color:#fff;font-family:var(--f-ui);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35em .7em;border-radius:999px}
+.pc-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pc-cat{font-family:var(--f-ui);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brasa)}
+.pc-nom{font-family:var(--f-serif);font-weight:400;font-size:1.22rem;line-height:1.1;margin:0}
+.pc-nom button{all:unset;cursor:pointer}
+.pc-nom button:hover{color:var(--brasa)}
+.pc-nom b{font-weight:800}
+.pc-pres{font-size:.84rem;color:var(--tinta-2)}
+.pc-pie{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:auto;padding-top:12px}
+.pc-precio{display:flex;flex-direction:column;line-height:1.05}
+.pc-precio b{font-family:var(--f-cond);font-stretch:75%;font-weight:900;font-size:1.65rem;font-variant-numeric:tabular-nums}
+.pc-precio small{font-size:.74rem;color:var(--tinta-2)}
+.pc-add{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--tinta);color:var(--papel);font-family:var(--f-ui);font-weight:700;font-size:.85rem;padding:.65em 1em;cursor:pointer;transition:background .2s}
+.pc-add:hover{background:var(--brasa);color:#fff}
+.pc-add svg{width:16px;height:16px}
+.pc-add.ok{background:#1FA855;color:#fff}
+.t-vacio{text-align:center;padding:40px 0;color:var(--tinta-2)}
+@media (max-width:1100px){.t-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:780px){.t-grid{grid-template-columns:1fr 1fr;gap:14px}.pc-add span{display:none}.pc-add{padding:.7em}.pc-precio b{font-size:1.35rem}.t-buscar input{width:120px}}
+@media (max-width:400px){.pc-nom{font-size:1.05rem}}
+/* Beneficios */
+.t-ben{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--linea)}
+.t-ben li{padding:18px 18px 0 0}
+.t-ben li+li{border-left:1.5px solid var(--linea);padding-left:18px}
+.t-ben b{display:block;font-family:var(--f-cond);font-stretch:70%;font-weight:900;text-transform:uppercase;font-size:1.35rem;line-height:1}
+.t-ben span{font-size:.88rem;color:var(--tinta-2)}
+@media (max-width:780px){.t-ben{grid-template-columns:1fr 1fr;row-gap:18px}.t-ben li:nth-child(3){border-left:0;padding-left:0}}
+/* Botón carrito */
+.t-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:70;width:58px;height:58px;border-radius:50%;border:0;background:var(--brasa);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .2s}
+.t-fab:hover{transform:scale(1.07)}
+.t-fab svg{width:26px;height:26px}
+.t-fab.bump{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.18)}}
+.t-badge{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;border-radius:999px;background:var(--flama);color:#15120F;font-family:var(--f-ui);font-weight:800;font-size:.78rem;display:grid;place-items:center;padding:0 6px;border:2px solid var(--papel)}
+/* Velo / carrito */
+.t-velo{position:fixed;inset:0;background:rgba(10,8,6,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:88}
+.t-velo.on{opacity:1;pointer-events:auto}
+.t-cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);background:var(--papel);color:var(--tinta);z-index:90;transform:translateX(102%);transition:transform .38s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.25);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.t-cart.on{transform:none}
+.tc-top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1.5px solid var(--linea)}
+.tc-top h2{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.2rem;line-height:1;margin:0}
+.t-x{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--linea);background:var(--papel);color:var(--tinta);font-size:1.5rem;line-height:1;cursor:pointer;flex:none}
+.t-x:hover{background:var(--tinta);color:var(--papel)}
+.tc-modo{padding:10px 20px;font-size:.85rem;background:var(--suave);color:var(--tinta-2)}
+.tc-modo b{color:var(--tinta)}
+.tc-lista{list-style:none;margin:0;padding:6px 20px;overflow-y:auto;flex:1}
+.tc-it{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1.5px solid var(--linea)}
+.tc-th{width:64px;height:64px;border-radius:10px;background:#F6F1EA;display:grid;place-items:center;overflow:hidden}
+.tc-th img{max-width:90%;max-height:90%;object-fit:contain}
+.tc-th img.cover{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.tc-th .ph{font-family:var(--f-cond);font-stretch:62%;font-weight:900;color:var(--brasa);font-size:1.4rem}
+.tc-n{font-family:var(--f-serif);font-size:1rem;line-height:1.15}
+.tc-n b{font-weight:800}
+.tc-n small{display:block;font-family:var(--f-texto);font-size:.78rem;color:var(--tinta-2);margin-top:2px}
+.tc-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.tc-r b{font-variant-numeric:tabular-nums}
+.tc-del{all:unset;cursor:pointer;font-size:.75rem;color:var(--tinta-2);text-decoration:underline}
+.tc-del:hover{color:var(--brasa)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--linea);border-radius:999px;overflow:hidden}
+.qty button{width:30px;height:30px;border:0;background:transparent;color:var(--tinta);font-size:1.1rem;cursor:pointer}
+.qty button:hover{background:var(--suave)}
+.qty input{width:34px;border:0;background:transparent;text-align:center;font:inherit;font-size:.9rem;color:var(--tinta);-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tc-vacio{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:30px}
+.tc-vacio b{font-family:var(--f-serif);font-size:1.4rem}
+.tc-vacio span{color:var(--tinta-2)}
+.tc-vacio .btn{margin-top:12px}
+.t-cart.vacio .tc-vacio{display:flex}
+.t-cart.vacio .tc-lista,.t-cart.vacio .tc-pie{display:none}
+.tc-pie{padding:16px 20px 20px;border-top:1.5px solid var(--linea);display:grid;gap:8px}
+.tc-fila{display:flex;justify-content:space-between;font-size:.95rem;font-variant-numeric:tabular-nums}
+.tc-total{font-size:1.2rem;padding-top:8px;border-top:1.5px dashed var(--linea)}
+.tc-ir{justify-content:center;margin-top:8px;background:var(--brasa);color:#fff}
+.tc-ir:hover{background:#15120F;color:#fff}
+/* Modales */
+.t-modal{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:rgba(10,8,6,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.t-modal.on{opacity:1;visibility:visible}
+.tm-caja{position:relative;background:var(--papel);color:var(--tinta);border-radius:18px;width:min(960px,100%);max-height:100%;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(14px);transition:transform .3s}
+.t-modal.on .tm-caja{transform:none}
+.tm-caja>.t-x{position:absolute;top:14px;right:14px;z-index:2}
+.tv{display:grid;grid-template-columns:1fr 1fr}
+.tv-img{background:#F6F1EA;display:grid;place-items:center;padding:30px;min-height:320px;position:relative}
+.tv-img img{max-width:100%;max-height:420px;object-fit:contain}
+.tv-img img.cover{width:100%;height:100%;max-height:none;object-fit:cover;position:absolute;inset:0}
+.tv-img .etq{width:56%;height:auto;aspect-ratio:3/4}
+.tv-info{padding:34px 30px 30px;display:flex;flex-direction:column;gap:12px}
+.tv-nom{font-family:var(--f-serif);font-weight:400;font-size:2.1rem;line-height:1.05;margin:0}
+.tv-nom b{font-weight:800}
+.tv-desc{color:var(--tinta-2);margin:0}
+.tv-spec{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tv-spec li{font-size:.85rem;border:1.5px solid var(--linea);border-radius:999px;padding:.35em .8em}
+.tv-spec li b{font-weight:700;color:var(--brasa)}
+.tv-emp{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--suave);font-variant-numeric:tabular-nums}
+.tv-emp th{text-align:left;font-family:var(--f-ui);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brasa);padding:8px 10px 2px}
+.tv-emp td{padding:3px 10px;color:var(--tinta-2)}
+.tv-emp tr:last-child td{padding-bottom:10px}
+.tv-comprar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:auto;padding-top:14px;border-top:1.5px solid var(--linea)}
+.tv-precio{margin-right:auto}
+.tv-precio b{font-size:2rem}
+.tv-comprar .btn{background:var(--brasa);color:#fff}
+.tv-comprar .btn:hover{background:#15120F}
+@media (max-width:760px){.tv{grid-template-columns:1fr}.tv-img{min-height:240px;padding:20px}.tv-info{padding:22px 18px}.tv-nom{font-size:1.6rem}}
+/* Checkout */
+.tk{width:min(640px,100%);padding:30px 28px 26px}
+.tk-pasos{list-style:none;margin:0 50px 22px 0;padding:0;display:flex;gap:6px;counter-reset:pk}
+.tk-pasos li{flex:1;counter-increment:pk;font-family:var(--f-ui);font-weight:700;font-size:.8rem;color:var(--tinta-2);border-top:3px solid var(--linea);padding-top:8px}
+.tk-pasos li::before{content:counter(pk) ". "}
+.tk-pasos li.on{color:var(--brasa);border-color:var(--brasa)}
+.tk-pasos li.hecho{color:var(--tinta);border-color:var(--tinta)}
+.tk h2{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:1;margin:0 0 16px}
+.tk-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tk-g label{display:grid;gap:5px;font-size:.8rem;font-weight:600;letter-spacing:.02em}
+.tk-g label.ancho{grid-column:1/-1}
+.tk-g input{font:inherit;font-size:1rem;color:var(--tinta);background:var(--suave);border:1.5px solid var(--linea);border-radius:10px;padding:.7em .85em;width:100%;box-sizing:border-box}
+.tk-g input:focus{outline:2px solid var(--flama);border-color:transparent}
+.tk-g input.mal{border-color:var(--brasa);background:color-mix(in srgb,var(--brasa) 8%,var(--suave))}
+.tk-opc{display:grid;gap:10px;margin-bottom:16px}
+.tk-opc label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--linea);border-radius:12px;padding:14px;cursor:pointer}
+.tk-opc label:has(input:checked){border-color:var(--brasa);background:color-mix(in srgb,var(--brasa) 6%,var(--papel))}
+.tk-opc input{accent-color:var(--brasa);margin-top:3px}
+.tk-opc b{display:block;font-family:var(--f-ui)}
+.tk-opc small{color:var(--tinta-2);font-size:.85rem}
+.tk-demo{font-size:.8rem;color:var(--tinta-2);font-style:italic;margin:10px 0 0}
+.tk-res{margin-top:16px;background:var(--suave);border-radius:12px;padding:14px 16px;font-size:.92rem;display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.tk-res .tc-fila b{font-size:1.1rem}
+.tk-err{color:var(--brasa);font-size:.88rem;min-height:1.2em;margin:12px 0 0}
+.tk-nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.tk-nav .btn{background:var(--brasa);color:#fff}
+.tk-nav .btn:hover{background:#15120F}
+.tk-nav .lnk{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;color:var(--tinta)}
+.tk-ok{text-align:center;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.tk-ok p{color:var(--tinta-2);max-width:26em;margin:0}
+.tk-check{width:74px;height:74px;border-radius:50%;background:#1FA855;color:#fff;display:grid;place-items:center}
+.tk-check svg{width:40px;height:40px}
+.tk-wa{background:#1FA855!important;color:#fff!important}
+.tk-ok .lnk{background:none;border:0;font:inherit;font-weight:700;cursor:pointer;color:var(--tinta);text-decoration:underline}
+@media (max-width:560px){.tk{padding:24px 18px 20px}.tk-g{grid-template-columns:1fr}.tk h2{font-size:2rem}}
+/* Toast */
+.t-toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#15120F;color:#F4EFE9;padding:.85em 1.3em;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+.t-toast.on{opacity:1;transform:translate(-50%,0)}
+body.t-lock{overflow:hidden}
+[hidden]{display:none!important}
+@media (max-width:780px){
+  .t-fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 0;padding-right:16px}
+  .t-fil::-webkit-scrollbar{display:none}
+  .t-fil button{flex:none}
+  .t-bar{gap:12px}
+  .t-tools{width:100%;flex-wrap:nowrap}
+  .t-buscar{flex:1;min-width:0}
+  .t-buscar input{width:100%}
+  .t-modo{gap:10px}
+}
+.tk-pasos li{border-top-color:color-mix(in srgb,var(--tinta) 18%,transparent)}
+.tk-pasos li.on{border-top-color:var(--brasa)}
+.tk-pasos li.hecho{border-top-color:var(--tinta)}
+
+/* ===== Tienda estilo app ===== */
+main.app{background:var(--papel)}
+.t-head{background:var(--suave);padding-block:34px 30px;overflow:hidden}
+.t-head .w{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.t-head .label{color:var(--brasa)}
+.t-head h1{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(2.8rem,6vw,5.2rem);line-height:.9;margin:10px 0 18px}
+.t-head h1 em{display:block;font-family:var(--f-serif);font-style:italic;font-weight:600;text-transform:none;font-stretch:normal;color:var(--brasa);font-size:.62em;line-height:1.05;margin-top:6px}
+.th-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.th-chips li{font-size:.85rem;font-weight:600;background:var(--papel);border-radius:999px;padding:.45em .95em;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.th-chips li::before{content:"✓ ";color:var(--brasa)}
+.th-img{width:100%;max-width:380px;justify-self:end;filter:drop-shadow(0 18px 24px rgba(0,0,0,.18))}
+@media (max-width:700px){.t-head .w{grid-template-columns:1fr}.th-img{display:none}.t-head{padding-block:24px 22px}}
+
+/* barra pegada */
+.t-nav{position:sticky;top:58px;z-index:40;background:var(--papel);border-bottom:1px solid color-mix(in srgb,var(--tinta) 10%,transparent);transition:box-shadow .2s}
+.t-nav.pegada{box-shadow:0 8px 20px rgba(21,18,15,.08)}
+.t-navrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-top:14px;flex-wrap:wrap}
+.t-nav .t-sw{display:inline-flex;background:var(--suave);border-radius:999px;padding:4px;gap:2px}
+.t-nav .t-sw button{all:unset;cursor:pointer;font-family:var(--f-ui);font-weight:700;font-size:.88rem;padding:.6em 1.15em;border-radius:999px;transition:background .2s,color .2s,box-shadow .2s;color:var(--tinta-2)}
+.t-nav .t-sw button[aria-pressed="true"]{background:var(--papel);color:var(--tinta);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.t-nav .t-sw button:focus-visible{outline:3px solid var(--flama);outline-offset:2px}
+.t-nav .t-buscar{flex:0 1 340px;border:0;background:var(--suave);border-radius:999px;padding:0 16px}
+.t-nav .t-buscar input{width:100%}
+.t-cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 10px;scroll-behavior:smooth}
+.t-cats::-webkit-scrollbar{display:none}
+.t-cat{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--tinta-2);padding:4px 8px;border-radius:14px;min-width:84px;transition:color .2s}
+.t-ico{width:62px;height:62px;border-radius:50%;background:var(--suave);display:grid;place-items:center;overflow:hidden;border:2.5px solid transparent;transition:border-color .2s,transform .2s}
+.t-ico img{width:80%;height:80%;object-fit:contain}
+.t-ico img.cover{width:100%;height:100%;object-fit:cover}
+.t-cat b{font-family:var(--f-ui);font-size:.8rem;font-weight:700;white-space:nowrap}
+.t-cat:hover .t-ico{transform:translateY(-2px)}
+.t-cat.on{color:var(--tinta)}
+.t-cat.on .t-ico{border-color:var(--brasa)}
+.t-cat.off{opacity:.35;pointer-events:none}
+@media (max-width:700px){.t-navrow{flex-wrap:nowrap}.t-nav .t-sw button{padding:.6em .8em;font-size:.8rem}.t-nav .t-buscar{flex:1;min-width:0}.t-ico{width:52px;height:52px}.t-cat{min-width:72px}}
+
+/* listado */
+.tienda{padding-block:18px 60px}
+.t-num{margin:6px 0 4px;font-size:.85rem}
+.t-sec{padding-top:26px;scroll-margin-top:200px}
+.t-h{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1;margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
+.t-h span{font-family:var(--f-ui);font-stretch:normal;font-size:.9rem;font-weight:600;color:var(--tinta-2)}
+.t-lista{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (min-width:1180px){.t-lista{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.t-lista{grid-template-columns:1fr;gap:0}}
+
+/* tarjeta horizontal */
+.pc{display:grid;grid-template-columns:1fr 128px;gap:14px;align-items:center;background:var(--papel);border:1px solid color-mix(in srgb,var(--tinta) 10%,transparent);border-radius:16px;padding:14px;flex-direction:row;overflow:visible;transform:none!important;box-shadow:none}
+.pc:hover{box-shadow:0 8px 24px rgba(21,18,15,.08)}
+.pc.en{border-color:color-mix(in srgb,var(--brasa) 45%,transparent)}
+.pc-info{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;align-self:stretch}
+.pc-info:focus-visible{outline:3px solid var(--flama);outline-offset:4px;border-radius:8px}
+.pc-nom{font-family:var(--f-serif);font-size:1.12rem;line-height:1.15}
+.pc-nom b{font-weight:800}
+.pc-desc{font-size:.84rem;color:var(--tinta-2);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-pres{font-size:.78rem;color:var(--tinta-2)}
+.pc-precio{flex-direction:row;align-items:baseline;gap:6px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.pc-precio b{font-family:var(--f-ui);font-stretch:normal;font-weight:800;font-size:1.15rem}
+.pc-precio small{font-size:.74rem}
+.pc .pc-img{all:unset;position:relative;width:128px;height:128px;border-radius:14px;background:#F6F1EA;display:grid;place-items:center;overflow:visible;padding:0}
+.pc .pc-img img.foto{max-width:88%;max-height:88%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.15));transform:none!important}
+.pc .pc-img img.foto.cover{width:100%;height:100%;max-width:none;max-height:none;border-radius:14px;object-fit:cover;filter:none}
+.pc .etq{width:66%;height:80%;border-width:4px;border-radius:6px;padding:4px;gap:4px}
+.pc .etq b{font-size:.68rem}
+.pc .etq img{width:70%}
+.pc .nuevo{top:8px;left:8px;font-size:.6rem}
+.pc-ctl{position:absolute;right:-6px;bottom:-6px}
+.pc .pc-add{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;background:var(--papel);color:var(--tinta);box-shadow:0 4px 12px rgba(0,0,0,.18);border:1px solid color-mix(in srgb,var(--tinta) 8%,transparent)}
+.pc .pc-add:hover{background:var(--brasa);color:#fff}
+.pc .pc-add svg{width:20px;height:20px}
+.pc-step{display:flex;align-items:center;background:var(--brasa);color:#fff;border-radius:999px;box-shadow:0 4px 12px rgba(210,69,42,.35);height:40px}
+.pc-step button{width:36px;height:40px;border:0;background:transparent;color:#fff;font-size:1.3rem;cursor:pointer;line-height:1}
+.pc-step button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:50%}
+.pc-step span{min-width:18px;text-align:center;font-family:var(--f-ui);font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .pc{border:0;border-bottom:1px solid color-mix(in srgb,var(--tinta) 10%,transparent);border-radius:0;padding:16px 0;grid-template-columns:1fr 112px}
+  .pc:hover{box-shadow:none}
+  .pc .pc-img{width:112px;height:112px}
+  .pc-ctl{right:-4px}
+}
+
+/* barra inferior de carrito */
+.t-barra{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:72;width:min(560px,calc(100% - 32px));display:flex;align-items:center;gap:14px;border:0;border-radius:16px;background:var(--brasa);color:#fff;padding:12px 16px;font:inherit;cursor:pointer;box-shadow:0 14px 34px rgba(210,69,42,.4);text-align:left}
+.t-barra:hover{background:#B93A22}
+.t-barra.bump{animation:bump2 .35s}
+@keyframes bump2{50%{transform:translateX(-50%) scale(1.03)}}
+.tb-n b{display:grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.22);font-family:var(--f-ui);font-weight:800;padding:0 6px}
+.tb-t{flex:1;font-family:var(--f-ui);font-weight:700;font-size:1rem}
+.tb-p{font-family:var(--f-ui);font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+body.con-barra .wa{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body.con-barra .tienda{padding-bottom:110px}
+
+/* hojas inferiores en celular */
+@media (max-width:640px){
+  .t-cart{top:auto;left:0;right:0;width:100%;height:88vh;border-radius:22px 22px 0 0;transform:translateY(102%)}
+  .t-cart.on{transform:none}
+  .t-modal{align-items:flex-end;padding:0}
+  .t-modal .tm-caja{border-radius:22px 22px 0 0;max-height:92vh;width:100%;transform:translateY(30px)}
+  .t-modal.on .tm-caja{transform:none}
+}
+.t-toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){
+  .t-navrow{position:relative}
+  .t-nav .t-buscar{flex:0 0 44px;height:44px;padding:0 13px;box-sizing:border-box;cursor:pointer;transition:none}
+  .t-nav .t-buscar input{width:0;padding:0;opacity:0}
+  .t-nav .t-buscar:focus-within,.t-nav .t-buscar:has(input:not(:placeholder-shown)){position:absolute;left:0;right:0;top:14px;z-index:2;flex:none;width:auto;background:var(--suave);box-shadow:0 0 0 4px var(--papel)}
+  .t-nav .t-buscar:focus-within input,.t-nav .t-buscar:has(input:not(:placeholder-shown)) input{width:100%;opacity:1;padding:.6em 0}
+}
+
+/* ===== Tienda: catálogo oscuro ===== */
+main.cat-dark{background:#15120F;color:#F4EFE9;--kb:rgba(244,239,233,.16);--kt2:#B5ABA0;--kp:#1F1B18}
+/* Slider destacado */
+.k-hero{padding-block:28px 10px}
+.k-slider{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(115deg,#B93A22 0%,#D2452A 45%,#E8722F 100%);min-height:clamp(300px,34vw,420px);isolation:isolate;touch-action:pan-y}
+.k-slider::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 75% 55%,rgba(255,255,255,.22),transparent 60%);z-index:-1}
+.sl{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:20px;padding:clamp(28px,4vw,56px) clamp(60px,7vw,96px);min-height:inherit;box-sizing:border-box}
+.sl-txt{min-width:0}
+.sl-eyebrow{font-family:var(--f-ui);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;background:#15120F;color:var(--flama);padding:.45em .9em;border-radius:999px;display:inline-block}
+.sl-nom{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:.88;margin:16px 0 14px;color:#fff}
+.sl-nom b{display:block;color:#15120F}
+.sl-precio{display:flex;align-items:baseline;gap:10px;margin:0}
+.sl-precio b{font-family:var(--f-cond);font-stretch:75%;font-weight:900;font-size:clamp(2.6rem,5vw,4rem);color:#fff;line-height:1}
+.sl-precio span{color:#FFE2D6;font-size:.95rem}
+.sl-meta{margin:6px 0 0;color:#FFE2D6;font-size:.92rem}
+.sl-acc{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.sl-add{background:#fff!important;color:#B93A22!important}
+.sl-add:hover{background:#15120F!important;color:#fff!important}
+.sl-ver{color:#fff;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.sl-img{display:grid;place-items:center;min-width:0}
+.sl-img img{max-width:100%;max-height:clamp(220px,28vw,340px);object-fit:contain;filter:drop-shadow(0 28px 34px rgba(0,0,0,.45));transform:rotate(-4deg)}
+.sl-img img.cover{border-radius:16px;object-fit:cover;width:100%;height:clamp(220px,26vw,320px)}
+.sl:not([hidden]) .sl-img img{animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateX(30px) rotate(-4deg)}}
+.k-arr{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(21,18,15,.75);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.k-arr:hover{background:#15120F}
+.k-arr svg{width:20px;height:20px}
+.k-arr.ant{left:14px}.k-arr.sig{right:14px}
+.k-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.k-dots button{width:10px;height:10px;border-radius:50%;border:2px solid var(--kt2);background:transparent;padding:0;cursor:pointer;transition:all .25s}
+.k-dots button.on{background:var(--flama);border-color:var(--flama);width:28px;border-radius:999px}
+@media (max-width:760px){.sl{grid-template-columns:1fr;padding:26px 22px 60px;text-align:left}.sl-img{order:-1}.sl-img img{max-height:200px}.k-arr{top:auto;bottom:12px;margin:0}.k-arr.ant{left:auto;right:66px}}
+
+/* Catálogo */
+.k-cat{padding-block:40px 70px}
+.k-grid{display:grid;grid-template-columns:250px 1fr;gap:34px;align-items:start}
+.k-tit{line-height:.86;margin-bottom:22px}
+.k-tit span{display:block;font-family:var(--f-serif);font-style:italic;font-size:1.6rem;color:var(--flama)}
+.k-tit b{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:3.6rem;color:#F4EFE9}
+.k-panel{border:1px solid var(--kb);border-radius:4px;padding:20px 18px;position:sticky;top:80px;background:#15120F}
+.k-panel-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.k-panel-top h2{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:1.8rem;margin:0}
+.k-panel-top .t-x{display:none;background:transparent;color:#F4EFE9;border-color:var(--kb)}
+.k-panel fieldset{border:0;margin:0;padding:14px 0 4px;border-top:1px solid var(--kb)}
+.k-panel legend{font-family:var(--f-ui);font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--flama);padding:0;margin-bottom:10px}
+.k-panel fieldset>label,.k-cats label{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer;font-size:.92rem;color:#E9E2DA}
+.k-panel input[type=radio]{appearance:none;width:15px;height:15px;border:1.5px solid var(--kt2);border-radius:50%;margin:0;flex:none;display:grid;place-items:center}
+.k-panel input[type=radio]:checked{border-color:var(--flama)}
+.k-panel input[type=radio]:checked::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--flama)}
+.k-panel input[type=radio]:focus-visible{outline:2px solid var(--flama);outline-offset:2px}
+.k-panel label:has(input:checked) span{color:#fff;font-weight:600}
+.k-cats small{margin-left:auto;color:var(--kt2);font-variant-numeric:tabular-nums}
+.k-panel input[type=search],.k-rango input{width:100%;box-sizing:border-box;font:inherit;font-size:.92rem;background:transparent;border:1px solid var(--kb);border-radius:4px;color:#F4EFE9;padding:.55em .7em}
+.k-panel input::placeholder{color:#7d746b}
+.k-panel input:focus{outline:2px solid var(--flama);outline-offset:0;border-color:transparent}
+.k-rango{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k-rango label{display:grid;gap:4px}
+.k-rango small{font-size:.72rem;color:var(--kt2)}
+.k-sw{display:flex!important;background:var(--kp)!important;border-radius:999px;padding:4px!important;gap:2px}
+.k-sw button{all:unset;flex:1;text-align:center;cursor:pointer;font-family:var(--f-ui);font-weight:700;font-size:.85rem;padding:.55em .6em;border-radius:999px;color:var(--kt2)}
+.k-sw button[aria-pressed="true"]{background:var(--flama);color:#15120F}
+.k-sw button:focus-visible{outline:2px solid var(--flama);outline-offset:2px}
+.k-limpiar{all:unset;cursor:pointer;display:block;margin-top:14px;font-size:.85rem;color:var(--kt2);text-decoration:underline}
+.k-limpiar:hover{color:var(--flama)}
+.k-ver-res{display:none!important}
+.k-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 16px}
+.k-num{margin:0;font-size:.88rem;color:var(--kt2)}
+.k-btn-f{display:none;align-items:center;gap:8px;font-family:var(--f-ui);font-weight:700;font-size:.9rem;background:transparent;color:#F4EFE9;border:1px solid var(--kb);border-radius:999px;padding:.6em 1.1em;cursor:pointer}
+.k-btn-f svg{width:18px;height:18px}
+
+.k-lista{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.kc{display:flex;flex-direction:column;min-width:0}
+.kc-img{all:unset;cursor:pointer;position:relative;aspect-ratio:1;border:1px solid var(--kb);border-radius:4px;background:radial-gradient(70% 60% at 50% 55%,#3a322c 0%,#221D19 70%);display:grid;place-items:center;padding:18px;overflow:hidden;transition:border-color .25s}
+.kc-img:focus-visible{outline:2px solid var(--flama);outline-offset:2px}
+.kc:hover .kc-img{border-color:var(--flama)}
+.kc-img img.foto{max-width:94%;max-height:94%;object-fit:contain;filter:drop-shadow(0 16px 20px rgba(0,0,0,.6));transition:transform .45s}
+.kc-img img.foto.cover{width:calc(100% + 36px);height:calc(100% + 36px);max-width:none;max-height:none;object-fit:cover;filter:none}
+.kc:hover .kc-img img.foto{transform:scale(1.06)}
+.kc .etq{width:56%;height:78%;background:#F4ECDD;border:6px solid #0d0b0a;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:8px;text-align:center;color:#15120F}
+.kc .etq b{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:.95rem;line-height:.95}
+.kc .etq img{width:68%}
+.kc .pend{color:#7d746b}
+.kc .tag{position:absolute;top:10px;left:10px;font-family:var(--f-ui);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35em .7em;border-radius:3px}
+.kc .tag.top{background:#B5ABA0;color:#15120F}
+.kc .tag.nuevo{background:var(--flama);color:#15120F}
+.kc-nom{margin:14px 0 0;text-align:center;font-family:var(--f-cond);font-stretch:70%;font-weight:800;text-transform:uppercase;font-size:1.25rem;line-height:1.05;letter-spacing:.02em}
+.kc-nom button{all:unset;cursor:pointer}
+.kc-nom button:hover{color:var(--flama)}
+.kc-fila{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--kb)}
+.kc-meta{font-size:.74rem;color:var(--kt2);text-transform:uppercase;letter-spacing:.04em;line-height:1.4}
+.kc-meta small{display:block;text-transform:none;letter-spacing:0;font-size:.74rem}
+.kc-precio{font-family:var(--f-cond);font-stretch:75%;font-weight:900;font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
+.kc-ctl{margin-top:12px}
+.kc-add{width:100%;border:0;border-radius:4px;background:var(--brasa);color:#fff;font-family:var(--f-ui);font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;padding:.85em;cursor:pointer;transition:background .2s}
+.kc-add:hover{background:var(--flama);color:#15120F}
+.kc-step{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--flama);border-radius:4px;height:42px}
+.kc-step button{width:46px;height:100%;border:0;background:transparent;color:var(--flama);font-size:1.3rem;cursor:pointer}
+.kc-step button:hover{background:rgba(242,150,43,.12)}
+.kc-step span{font-family:var(--f-ui);font-weight:800;color:#fff}
+.kc.en .kc-img{border-color:var(--flama)}
+.k-pag{display:flex;justify-content:center;gap:6px;margin-top:34px}
+.k-pag button{min-width:40px;height:40px;border:1px solid var(--kb);border-radius:4px;background:transparent;color:#F4EFE9;font-family:var(--f-ui);font-weight:700;cursor:pointer}
+.k-pag button:hover{border-color:var(--flama)}
+.k-pag button.on{background:#F4EFE9;color:#15120F;border-color:#F4EFE9}
+.cat-dark .t-vacio{color:var(--kt2)}
+@media (max-width:1100px){.k-lista{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .k-grid{grid-template-columns:1fr;gap:0}
+  .k-tit{margin-bottom:8px}.k-tit b{font-size:3rem}
+  .k-btn-f{display:inline-flex}
+  .k-panel{position:fixed;inset:auto 0 0 0;top:auto;max-height:86vh;overflow-y:auto;z-index:92;border-radius:20px 20px 0 0;border:0;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px rgba(0,0,0,.5);background:#1C1815}
+  .k-side.abierto .k-panel{transform:none}
+  .k-side.abierto::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:91}
+  .k-panel-top .t-x{display:block}
+  .k-ver-res{display:flex!important;width:100%;justify-content:center;margin-top:16px;background:var(--flama);color:#15120F}
+}
+@media (max-width:520px){.k-lista{gap:12px}.kc-img{padding:10px}.kc-nom{font-size:1.02rem}.kc-precio{font-size:1.35rem}.kc-add{font-size:.72rem;padding:.8em .4em}.kc-meta{font-size:.66rem}}
+/* banda de mayoreo al final sobre fondo oscuro sigue en rojo */
+.k-panel legend{float:left;width:100%}
+.k-panel fieldset>legend+*{clear:both}
+.k-panel fieldset::after{content:"";display:table;clear:both}
+
+</style>
+
+<main id="inicio" class="cat-dark">
+  <section class="k-hero">
+    <div class="w">
+      <div class="k-slider" id="k-slider" aria-roledescription="carrusel" aria-label="Productos destacados">
+        <div class="sl" data-i="0" data-id="c0" role="group" aria-roledescription="diapositiva" aria-label="1 de 5">
+          <div class="sl-txt">
+            <span class="sl-eyebrow">Lo más vendido</span>
+            <h2 class="sl-nom">Chicharrón Crackling <b>Adobado</b></h2>
+            <p class="sl-precio"><b data-precio></b><span data-unidad></span></p>
+            <p class="sl-meta">100 g · Listo para comer</p>
+            <div class="sl-acc"><button type="button" class="btn sl-add" data-add>Agregar al carrito</button><button type="button" class="lnk sl-ver" data-ver>Ver detalles</button></div>
+          </div>
+          <div class="sl-img"><img data-from="c0" alt="Chicharrón Crackling Adobado"></div>
+        </div>
+        <div class="sl" data-i="1" data-id="p15" role="group" aria-roledescription="diapositiva" aria-label="2 de 5" hidden>
+          <div class="sl-txt">
+            <span class="sl-eyebrow">Lo más vendido</span>
+            <h2 class="sl-nom">Chamorro <b>Adobado</b></h2>
+            <p class="sl-precio"><b data-precio></b><span data-unidad></span></p>
+            <p class="sl-meta">0.5 kg · Precocido</p>
+            <div class="sl-acc"><button type="button" class="btn sl-add" data-add>Agregar al carrito</button><button type="button" class="lnk sl-ver" data-ver>Ver detalles</button></div>
+          </div>
+          <div class="sl-img"><img data-from="p15" alt="Chamorro Adobado"></div>
+        </div>
+        <div class="sl" data-i="2" data-id="p13" role="group" aria-roledescription="diapositiva" aria-label="3 de 5" hidden>
+          <div class="sl-txt">
+            <span class="sl-eyebrow">Lo más vendido</span>
+            <h2 class="sl-nom">Arrachera <b>Marinada</b></h2>
+            <p class="sl-precio"><b data-precio></b><span data-unidad></span></p>
+            <p class="sl-meta">0.50 kg · Crudo</p>
+            <div class="sl-acc"><button type="button" class="btn sl-add" data-add>Agregar al carrito</button><button type="button" class="lnk sl-ver" data-ver>Ver detalles</button></div>
+          </div>
+          <div class="sl-img"><img data-from="p13" alt="Arrachera Marinada"></div>
+        </div>
+        <div class="sl" data-i="3" data-id="p25" role="group" aria-roledescription="diapositiva" aria-label="4 de 5" hidden>
+          <div class="sl-txt">
+            <span class="sl-eyebrow">Lo más vendido</span>
+            <h2 class="sl-nom">Tocino <b>Ahumado</b></h2>
+            <p class="sl-precio"><b data-precio></b><span data-unidad></span></p>
+            <p class="sl-meta">0.40 kg · Precocida</p>
+            <div class="sl-acc"><button type="button" class="btn sl-add" data-add>Agregar al carrito</button><button type="button" class="lnk sl-ver" data-ver>Ver detalles</button></div>
+          </div>
+          <div class="sl-img"><img data-from="p25" alt="Tocino Ahumado"></div>
+        </div>
+        <div class="sl" data-i="4" data-id="p21" role="group" aria-roledescription="diapositiva" aria-label="5 de 5" hidden>
+          <div class="sl-txt">
+            <span class="sl-eyebrow">Lo más vendido</span>
+            <h2 class="sl-nom">Chuleta Ahumada <b>Rebanada</b></h2>
+            <p class="sl-precio"><b data-precio></b><span data-unidad></span></p>
+            <p class="sl-meta">0.50 kg · Precocida</p>
+            <div class="sl-acc"><button type="button" class="btn sl-add" data-add>Agregar al carrito</button><button type="button" class="lnk sl-ver" data-ver>Ver detalles</button></div>
+          </div>
+          <div class="sl-img"><img data-from="p21" alt="Chuleta Ahumada Rebanada"></div>
+        </div>
+        <button type="button" class="k-arr ant" id="k-ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="k-arr sig" id="k-sig" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="k-dots" id="k-dots"><button type="button" data-dot="0" aria-label="Ir a la diapositiva 1"></button><button type="button" data-dot="1" aria-label="Ir a la diapositiva 2"></button><button type="button" data-dot="2" aria-label="Ir a la diapositiva 3"></button><button type="button" data-dot="3" aria-label="Ir a la diapositiva 4"></button><button type="button" data-dot="4" aria-label="Ir a la diapositiva 5"></button></div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="k-cat">
+    <div class="w k-grid">
+      <aside class="k-side" id="k-side" aria-label="Filtros">
+        <div class="k-tit"><span>Tienda</span><b>Catálogo</b></div>
+        <div class="k-panel" id="k-panel">
+          <div class="k-panel-top"><h2>Filtros</h2><button type="button" class="t-x" id="k-cerrar-f" aria-label="Cerrar filtros">×</button></div>
+          <fieldset><legend>Compras para</legend>
+            <div class="t-sw k-sw" role="group" aria-label="¿Para quién compras?"><button type="button" data-modo="casa" aria-pressed="true">Mi casa</button><button type="button" data-modo="negocio" aria-pressed="false">Mi negocio</button></div>
+          </fieldset>
+          <fieldset><legend>Buscar</legend><input id="t-q" type="search" placeholder="Nombre del producto" aria-label="Buscar producto"></fieldset>
+          <fieldset><legend>Ordenar</legend>
+            <label><input type="radio" name="f-orden" value="rel" checked><span>Más vendidos</span></label>
+            <label><input type="radio" name="f-orden" value="pa"><span>Precio: menor a mayor</span></label>
+            <label><input type="radio" name="f-orden" value="pd"><span>Precio: mayor a menor</span></label>
+            <label><input type="radio" name="f-orden" value="az"><span>Nombre A–Z</span></label>
+          </fieldset>
+          <fieldset><legend>Precio</legend>
+            <div class="k-rango"><label><small>Mín</small><input id="f-min" type="number" min="0" inputmode="numeric" placeholder="0"></label><label><small>Máx</small><input id="f-max" type="number" min="0" inputmode="numeric" placeholder="Sin límite"></label></div>
+          </fieldset>
+          <fieldset><legend>Categoría</legend><div class="k-cats"><label><input type="radio" name="f-cat" value="todos" checked><span>Todos</span><small>30</small></label><label><input type="radio" name="f-cat" value="cortes"><span>Cortes frescos</span><small>13</small></label><label><input type="radio" name="f-cat" value="marinados"><span>Marinados</span><small>2</small></label><label><input type="radio" name="f-cat" value="precocidos"><span>Precocidos</span><small>7</small></label><label><input type="radio" name="f-cat" value="embutidos"><span>Embutidos</span><small>4</small></label><label><input type="radio" name="f-cat" value="botanas"><span>Botanas</span><small>3</small></label><label><input type="radio" name="f-cat" value="basicos"><span>Básicos</span><small>1</small></label></div></fieldset>
+          <button type="button" class="k-limpiar" id="k-limpiar">Limpiar filtros</button>
+          <button type="button" class="btn k-ver-res" id="k-ver-res">Ver productos</button>
+        </div>
+      </aside>
+
+      <div class="k-main">
+        <div class="k-top">
+          <p class="k-num"><span id="t-num"></span> · <span id="t-modo-txt"></span> · <i>precios de ejemplo</i></p>
+          <button type="button" class="k-btn-f" id="k-btn-f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Filtros</button>
+        </div>
+        <div class="k-lista" id="k-lista">
+        <article class="kc" data-id="p0" data-cat="cortes" data-nom="cabeza de lomo fileteada" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Cabeza de Lomo Fileteada"><span class="etq"><img src="assets/img/logo.png" alt=""><b>Cabeza de Lomo Fileteada</b></span><span class="pend">Foto pendiente</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Cabeza de Lomo Fileteada</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p1" data-cat="cortes" data-nom="pulpa para deshebrar" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Pulpa para Deshebrar"><img class="foto" src="assets/img/pulpa-para-deshebrar-de-cerdo-las-fraguas.webp" alt="Pulpa para Deshebrar" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Pulpa para Deshebrar</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p2" data-cat="cortes" data-nom="molida de espaldilla" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Molida de Espaldilla"><img class="foto" src="assets/img/molida-de-espaldilla-de-cerdo-las-fraguas.webp" alt="Molida de Espaldilla" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Molida de Espaldilla</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p3" data-cat="cortes" data-nom="tercio de lomo" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Tercio de Lomo"><img class="foto" src="assets/img/tercio-de-lomo-de-cerdo-las-fraguas.webp" alt="Tercio de Lomo" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Tercio de Lomo</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p4" data-cat="cortes" data-nom="lomo rebanado" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Lomo Rebanado"><img class="foto" src="assets/img/lomo-rebanado-de-cerdo-las-fraguas.webp" alt="Lomo Rebanado" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Lomo Rebanado</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p5" data-cat="cortes" data-nom="medallones de espinazo" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Medallones de Espinazo"><span class="etq"><img src="assets/img/logo.png" alt=""><b>Medallones de Espinazo</b></span><span class="pend">Foto pendiente</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Medallones de Espinazo</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p6" data-cat="cortes" data-nom="filete de cerdo" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Filete de Cerdo"><span class="etq"><img src="assets/img/logo.png" alt=""><b>Filete de Cerdo</b></span><span class="pend">Foto pendiente</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Filete de Cerdo</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p7" data-cat="cortes" data-nom="costilla en trocitos" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Costilla en Trocitos"><img class="foto" src="assets/img/costilla-en-trocitos-de-cerdo-las-fraguas.webp" alt="Costilla en Trocitos" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Costilla en Trocitos</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p8" data-cat="cortes" data-nom="bistec de pierna" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Bistec de Pierna"><img class="foto" src="assets/img/bistec-de-pierna-de-cerdo-las-fraguas.webp" alt="Bistec de Pierna" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Bistec de Pierna</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p9" data-cat="cortes" data-nom="pierna en trocitos" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Pierna en Trocitos"><span class="etq"><img src="assets/img/logo.png" alt=""><b>Pierna en Trocitos</b></span><span class="pend">Foto pendiente</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Pierna en Trocitos</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p10" data-cat="cortes" data-nom="fajitas de pierna" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Fajitas de Pierna"><img class="foto" src="assets/img/fajitas-de-pierna-de-cerdo-las-fraguas.webp" alt="Fajitas de Pierna" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Fajitas de Pierna</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p11" data-cat="cortes" data-nom="medallón en chamorro" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Medallón en Chamorro"><span class="etq"><img src="assets/img/logo.png" alt=""><b>Medallón en Chamorro</b></span><span class="pend">Foto pendiente</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Medallón en Chamorro</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p12" data-cat="cortes" data-nom="patitas cuarteadas" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Patitas Cuarteadas"><img class="foto" src="assets/img/patitas-cuarteadas-de-cerdo-las-fraguas.webp" alt="Patitas Cuarteadas" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Patitas Cuarteadas</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p13" data-cat="marinados" data-nom="arrachera marinada" data-top="1">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Arrachera Marinada"><img class="foto" src="assets/img/arrachera-marinada-de-cerdo-las-fraguas.webp" alt="Arrachera Marinada" loading="lazy" draggable="false"><span class="tag top">Más vendido</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Arrachera Marinada</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p14" data-cat="marinados" data-nom="cecina" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Cecina"><img class="foto" src="assets/img/cecina-de-cerdo-las-fraguas.webp" alt="Cecina" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Cecina</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.070 kg · Para comer<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p15" data-cat="precocidos" data-nom="chamorro adobado" data-top="1">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chamorro Adobado"><img class="foto" src="assets/img/chamorro-adobado-de-cerdo-las-fraguas.webp" alt="Chamorro Adobado" loading="lazy" draggable="false"><span class="tag top">Más vendido</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chamorro Adobado</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Precocido<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p16" data-cat="precocidos" data-nom="chamorro bbq" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chamorro BBQ"><img class="foto" src="assets/img/chamorro-bbq-de-cerdo-las-fraguas.webp" alt="Chamorro BBQ" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chamorro BBQ</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Precocido<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p17" data-cat="precocidos" data-nom="chicharrón prensado" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chicharrón Prensado"><img class="foto" src="assets/img/chicharron-prensado-de-cerdo-las-fraguas.webp" alt="Chicharrón Prensado" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chicharrón Prensado</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Precocido<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p18" data-cat="embutidos" data-nom="chistorra clásica" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chistorra Clásica"><img class="foto" src="assets/img/chistorra-clasica-de-cerdo-las-fraguas.webp" alt="Chistorra Clásica" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chistorra Clásica</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.330 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p19" data-cat="embutidos" data-nom="chorizo argentino" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chorizo Argentino"><img class="foto" src="assets/img/chorizo-argentino-de-cerdo-las-fraguas.webp" alt="Chorizo Argentino" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chorizo Argentino</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.330 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p20" data-cat="embutidos" data-nom="chorizo ranchero" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chorizo Ranchero"><img class="foto" src="assets/img/chorizo-ranchero-de-cerdo-las-fraguas.webp" alt="Chorizo Ranchero" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chorizo Ranchero</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.330 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p21" data-cat="precocidos" data-nom="chuleta ahumada rebanada" data-top="1">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chuleta Ahumada Rebanada"><img class="foto" src="assets/img/chuleta-ahumada-rebanada-de-cerdo-las-fraguas.webp" alt="Chuleta Ahumada Rebanada" loading="lazy" draggable="false"><span class="tag top">Más vendido</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chuleta Ahumada Rebanada</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Precocida<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p22" data-cat="precocidos" data-nom="costilla adobada" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Costilla Adobada"><img class="foto" src="assets/img/costilla-adobada-de-cerdo-las-fraguas.webp" alt="Costilla Adobada" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Costilla Adobada</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Precocida<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p23" data-cat="precocidos" data-nom="costilla bbq" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Costilla BBQ"><img class="foto" src="assets/img/costilla-bbq-de-cerdo-las-fraguas.webp" alt="Costilla BBQ" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Costilla BBQ</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.5 kg · Precocido<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p24" data-cat="embutidos" data-nom="hamburguesa" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Hamburguesa"><img class="foto" src="assets/img/hamburguesa-de-cerdo-las-fraguas.webp" alt="Hamburguesa" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Hamburguesa</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.390 kg · Crudo<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p25" data-cat="precocidos" data-nom="tocino ahumado" data-top="1">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Tocino Ahumado"><img class="foto" src="assets/img/tocino-ahumado-de-cerdo-las-fraguas.webp" alt="Tocino Ahumado" loading="lazy" draggable="false"><span class="tag top">Más vendido</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Tocino Ahumado</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.40 kg · Precocida<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="p26" data-cat="basicos" data-nom="manteca de cerdo" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Manteca de Cerdo"><img class="foto" src="assets/img/manteca-de-cerdo-las-fraguas.webp" alt="Manteca de Cerdo" loading="lazy" draggable="false"></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Manteca de Cerdo</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">0.50 kg · Precocida<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="c0" data-cat="botanas" data-nom="chicharrón crackling adobado" data-top="1">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chicharrón Crackling Adobado"><img class="foto" src="assets/img/chicharron-crackling-bolsa-las-fraguas.webp" alt="Chicharrón Crackling Adobado" loading="lazy" draggable="false"><span class="tag nuevo">Nuevo</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chicharrón Crackling Adobado</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">100 g · Listo para comer<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="c1" data-cat="botanas" data-nom="chicharrón crackling natural" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chicharrón Crackling Natural"><img class="foto cover" src="assets/img/bolsa-chicharron-de-cerdo-las-fraguas.webp" alt="Chicharrón Crackling Natural" loading="lazy" draggable="false"><span class="tag nuevo">Nuevo</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chicharrón Crackling Natural</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">100 g · Listo para comer<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        <article class="kc" data-id="c2" data-cat="botanas" data-nom="chicharrón crackling salsas negras" data-top="0">
+          <button type="button" class="kc-img" data-ver aria-label="Ver detalles de Chicharrón Crackling Salsas Negras"><span class="etq"><img src="assets/img/logo.png" alt=""><b>Chicharrón Crackling Salsas Negras</b></span><span class="pend">Foto pendiente</span><span class="tag nuevo">Nuevo</span></button>
+          <h3 class="kc-nom"><button type="button" data-ver>Chicharrón Crackling Salsas Negras</button></h3>
+          <div class="kc-fila">
+            <span class="kc-meta">100 g · Listo para comer<small data-unidad></small></span>
+            <b class="kc-precio" data-precio></b>
+          </div>
+          <div class="kc-ctl">
+            <button type="button" class="kc-add" data-add>Agregar al carrito</button>
+            <div class="kc-step" hidden><button type="button" data-menos aria-label="Quitar uno">−</button><span data-n>0</span><button type="button" data-mas aria-label="Agregar uno">+</button></div>
+          </div>
+        </article>
+        </div>
+        <p class="t-vacio" id="t-vacio" hidden>No encontramos productos con esos filtros.</p>
+        <nav class="k-pag" id="k-pag" aria-label="Páginas"></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda">
+    <div class="w foto-may"><img src="assets/img/carne-de-cerdo-al-mayoreo-las-fraguas.webp" alt="Productos Las Fraguas para mayoreo: chicharrón botanero, Crackling Adobado, Natural y Salsas Negras, y cecina" loading="lazy"></div>
+    <div class="w">
+      <div>
+        <span class="label" style="color:#FFE2C2">Mayoreo</span>
+        <h2 class="cond" style="margin-top:12px">¿Compras por volumen?</h2>
+        <p>Carnicerías, restaurantes, taquerías y tiendas: pídenos una cotización con precios de mayoreo y entregas constantes.</p>
+        <a class="btn" href="https://wa.me/524499117676?text=Hola%20Las%20Fraguas%2C%20quiero%20una%20cotizaci%C3%B3n%20de%20mayoreo" target="_blank" rel="noopener">Pedir cotización</a>
+      </div>
+      <div class="desc">
+        <a href="https://lasfraguas.mx/files/Las_Fraguas_Catalogo.pdf" target="_blank" rel="noopener">Catálogo completo <span>PDF ↗</span></a>
+        <a href="https://lasfraguas.mx/files/Recetario_de_Cerdo.pdf" target="_blank" rel="noopener">Recetario de cerdo <span>PDF ↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="t-barra" id="t-fab" hidden><span class="tb-n"><b id="t-badge">0</b></span><span class="tb-t">Ver carrito</span><span class="tb-p" id="t-barra-tot"></span></button>
+
+<div class="t-velo" id="t-velo"></div>
+
+<aside class="t-cart" id="t-cart" role="dialog" aria-modal="true" aria-labelledby="t-cart-tit" aria-hidden="true">
+  <div class="tc-top"><h2 id="t-cart-tit">Tu carrito</h2><button type="button" class="t-x" data-cerrar aria-label="Cerrar carrito">×</button></div>
+  <div class="tc-modo" id="tc-modo"></div>
+  <ul class="tc-lista" id="tc-lista"></ul>
+  <div class="tc-vacio" id="tc-vacio"><b>Tu carrito está vacío</b><span>Agrega productos para armar tu pedido.</span><button type="button" class="btn" data-cerrar>Ver productos</button></div>
+  <div class="tc-pie" id="tc-pie">
+    <div class="tc-fila"><span>Subtotal</span><b id="tc-sub"></b></div>
+    <div class="tc-fila"><span>Envío</span><span id="tc-env"></span></div>
+    <div class="tc-fila tc-total"><span>Total</span><b id="tc-tot"></b></div>
+    <button type="button" class="btn tc-ir" id="tc-ir">Finalizar pedido</button>
+  </div>
+</aside>
+
+<div class="t-modal" id="t-ver" role="dialog" aria-modal="true" aria-labelledby="tv-nom" aria-hidden="true">
+  <div class="tm-caja tv">
+    <button type="button" class="t-x" data-cerrar aria-label="Cerrar">×</button>
+    <div class="tv-img" id="tv-img"></div>
+    <div class="tv-info">
+      <span class="pc-cat" id="tv-cat"></span>
+      <h2 class="tv-nom" id="tv-nom"></h2>
+      <p class="tv-desc" id="tv-desc"></p>
+      <ul class="tv-spec" id="tv-spec"></ul>
+      <table class="tv-emp"><thead><tr><th>Empaque</th><th>Piezas</th><th>Peso neto</th></tr></thead><tbody id="tv-emp"></tbody></table>
+      <div class="tv-comprar">
+        <span class="pc-precio tv-precio"><b id="tv-precio"></b><small id="tv-unidad"></small></span>
+        <div class="qty"><button type="button" id="tv-menos" aria-label="Menos">−</button><input id="tv-qty" type="number" min="1" value="1" aria-label="Cantidad"><button type="button" id="tv-mas" aria-label="Más">+</button></div>
+        <button type="button" class="btn" id="tv-add">Agregar al carrito</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="t-modal" id="t-check" role="dialog" aria-modal="true" aria-labelledby="tk-tit" aria-hidden="true">
+  <div class="tm-caja tk">
+    <button type="button" class="t-x" data-cerrar aria-label="Cerrar">×</button>
+    <ol class="tk-pasos" aria-label="Pasos"><li data-p="1" class="on">Datos</li><li data-p="2">Entrega</li><li data-p="3">Pago</li></ol>
+    <form id="tk-form" novalidate>
+      <div class="tk-paso" data-p="1">
+        <h2 id="tk-tit">Tus datos</h2>
+        <div class="tk-g">
+          <label>Nombre completo<input id="tk-nombre" name="nombre" required autocomplete="name"></label>
+          <label>Teléfono / WhatsApp<input id="tk-tel" name="tel" required inputmode="tel" autocomplete="tel"></label>
+          <label>Correo<input id="tk-mail" name="mail" type="email" autocomplete="email"></label>
+          <label data-neg>Negocio<input id="tk-neg" name="negocio" placeholder="Nombre de tu tienda o restaurante"></label>
+          <label data-neg>RFC (para factura)<input id="tk-rfc" name="rfc" autocomplete="off"></label>
+        </div>
+      </div>
+      <div class="tk-paso" data-p="2" hidden>
+        <h2>Entrega</h2>
+        <div class="tk-opc">
+          <label><input type="radio" name="entrega" value="domicilio" checked><span><b>Envío a domicilio</b><small>Aguascalientes y zona metropolitana · 24 a 48 h</small></span></label>
+          <label><input type="radio" name="entrega" value="recoger"><span><b>Recoger en sucursal</b><small>Av. Canal Interceptor 311, Las Arboledas · Sin costo</small></span></label>
+        </div>
+        <div class="tk-g" id="tk-dir">
+          <label class="ancho">Calle y número<input id="tk-calle" name="calle" autocomplete="street-address"></label>
+          <label>Colonia<input id="tk-col" name="colonia"></label>
+          <label>Código postal<input id="tk-cp" name="cp" inputmode="numeric" maxlength="5"></label>
+          <label class="ancho">Referencias<input id="tk-ref" name="ref" placeholder="Entre calles, color de fachada…"></label>
+        </div>
+      </div>
+      <div class="tk-paso" data-p="3" hidden>
+        <h2>Forma de pago</h2>
+        <div class="tk-opc">
+          <label><input type="radio" name="pago" value="tarjeta" checked><span><b>Tarjeta de crédito o débito</b><small>Pago seguro en línea</small></span></label>
+          <label><input type="radio" name="pago" value="transferencia"><span><b>Transferencia o depósito</b><small>Te enviamos los datos por WhatsApp</small></span></label>
+          <label><input type="radio" name="pago" value="efectivo"><span><b>Efectivo contra entrega</b><small>Pagas al recibir tu pedido</small></span></label>
+        </div>
+        <div class="tk-tarjeta" id="tk-tarjeta">
+          <div class="tk-g">
+            <label class="ancho">Número de tarjeta<input id="tk-card" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="off"></label>
+            <label>Vencimiento<input id="tk-exp" placeholder="MM/AA" autocomplete="off"></label>
+            <label>CVV<input id="tk-cvv" inputmode="numeric" placeholder="123" autocomplete="off"></label>
+          </div>
+          <p class="tk-demo">Demostración: no se realiza ningún cobro.</p>
+        </div>
+        <div class="tk-res" id="tk-res"></div>
+      </div>
+      <p class="tk-err" id="tk-err" role="alert"></p>
+      <div class="tk-nav">
+        <button type="button" class="lnk" id="tk-atras">Atrás</button>
+        <button type="submit" class="btn" id="tk-sig">Continuar</button>
+      </div>
+    </form>
+    <div class="tk-ok" id="tk-ok" hidden>
+      <div class="tk-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2>¡Pedido recibido!</h2>
+      <p>Tu número de pedido es <b id="tk-folio"></b>. Envíalo por WhatsApp para confirmar la entrega.</p>
+      <a class="btn tk-wa" id="tk-wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <button type="button" class="lnk" data-cerrar>Seguir comprando</button>
+      <p class="tk-demo">Pedido de demostración.</p>
+    </div>
+  </div>
+</div>
+
+<div class="t-toast" id="t-toast" role="status" aria-live="polite"></div>
+
+
+<script>
+var PRODUCTOS={"p0": {"a": "Cabeza de", "b": "Lomo Fileteada", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Delantera", "emp": [["Bolsa alto vacío", "–", "0.50 kg"]], "cat": "cortes", "peso": "0.50 kg", "pm": 110, "pM": 95, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p1": {"a": "Pulpa para", "b": "Deshebrar", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Delantera", "emp": [["Charola SKIN", "–", "0.5 kg"]], "cat": "cortes", "peso": "0.5 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p2": {"a": "Molida de", "b": "Espaldilla", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Delantera", "emp": [["Charola SKIN", "–", "0.50 kg"]], "cat": "cortes", "peso": "0.50 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p3": {"a": "Tercio", "b": "de Lomo", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Media", "emp": [["Bolsa alto vacío", "–", "0.5 kg"]], "cat": "cortes", "peso": "0.5 kg", "pm": 110, "pM": 95, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p4": {"a": "Lomo", "b": "Rebanado", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Media", "emp": [["Charola SKIN", "–", "0.50 kg"]], "cat": "cortes", "peso": "0.50 kg", "pm": 110, "pM": 95, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p5": {"a": "Medallones", "b": "de Espinazo", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Media", "emp": [["Charola SKIN", "–", "0.5 kg"]], "cat": "cortes", "peso": "0.5 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p6": {"a": "Filete", "b": "de Cerdo", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Media", "emp": [["Bolsa alto vacío", "–", "0.50 kg"]], "cat": "cortes", "peso": "0.50 kg", "pm": 110, "pM": 95, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p7": {"a": "Costilla", "b": "en Trocitos", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Media", "emp": [["Charola SKIN", "–", "0.5 kg"]], "cat": "cortes", "peso": "0.5 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p8": {"a": "Bistec", "b": "de Pierna", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Trasera", "emp": [["Charola SKIN", "–", "0.50 kg"]], "cat": "cortes", "peso": "0.50 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p9": {"a": "Pierna", "b": "en Trocitos", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Trasera", "emp": [["Charola SKIN", "–", "0.5 kg"]], "cat": "cortes", "peso": "0.5 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p10": {"a": "Fajitas", "b": "de Pierna", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Trasera", "emp": [["Charola SKIN", "–", "0.50 kg"]], "cat": "cortes", "peso": "0.50 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p11": {"a": "Medallón", "b": "en Chamorro", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Trasera", "emp": [["Charola SKIN", "–", "0.5 kg"]], "cat": "cortes", "peso": "0.5 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p12": {"a": "Patitas", "b": "Cuarteadas", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Trasera", "emp": [["Charola SKIN", "–", "0.50 kg"]], "cat": "cortes", "peso": "0.50 kg", "pm": 90, "pM": 75, "caja": 12, "desc": "Corte fresco, listo para tu receta."}, "p13": {"a": "Arrachera", "b": "Marinada", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Pierna", "emp": [["Charola", "1", "0.50 kg"], ["Bolsa alto vacío", "1", "1.0 kg"]], "cat": "marinados", "peso": "0.50 kg", "pm": 120, "pM": 100, "caja": 12, "desc": "Marinado listo para la plancha."}, "p14": {"a": "", "b": "Cecina", "pres": "Fresco / Ambiente", "est": "Para comer", "parte": "Pierna", "emp": [["Bolsa alto vacío", "1", "0.070 kg"]], "cat": "marinados", "peso": "0.070 kg", "pm": 35, "pM": 30, "caja": 12, "desc": "Marinado listo para la plancha."}, "p15": {"a": "Chamorro", "b": "Adobado", "pres": "Fresco / Congelado", "est": "Precocido", "parte": "Trasera", "emp": [["Charola", "Variable", "0.5 kg"], ["Bolsa alto vacío", "Variable", "1.0 kg"]], "cat": "precocidos", "peso": "0.5 kg", "pm": 130, "pM": 110, "caja": 12, "desc": "Precocido, solo calienta y sirve."}, "p16": {"a": "Chamorro", "b": "BBQ", "pres": "Fresco / Ambiente", "est": "Precocido", "parte": "Trasera", "emp": [["Charola", "Variable", "0.50 kg"], ["Bolsa alto vacío", "Variable", "1.0 kg"]], "cat": "precocidos", "peso": "0.50 kg", "pm": 130, "pM": 110, "caja": 12, "desc": "Precocido, solo calienta y sirve."}, "p17": {"a": "Chicharrón", "b": "Prensado", "pres": "Fresco / Congelado", "est": "Precocido", "parte": "Todo", "emp": [["Bolsa alto vacío", "1", "0.50 kg"], ["Bolsa alto vacío", "1", "1.0 kg"]], "cat": "precocidos", "peso": "0.50 kg", "pm": 145, "pM": 125, "caja": 12, "desc": "Precocido, solo calienta y sirve."}, "p18": {"a": "Chistorra", "b": "Clásica", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Delantera", "emp": [["Charola", "Variable", "0.330 kg"], ["Bolsa celofán", "Granel", "3.0 kg"]], "cat": "embutidos", "peso": "0.330 kg", "pm": 65, "pM": 55, "caja": 12, "desc": "Receta de la casa, ideal para asar."}, "p19": {"a": "Chorizo", "b": "Argentino", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Trasera", "emp": [["Charola", "Variable", "0.330 kg"], ["Bolsa alto vacío", "Granel", "3.0 kg"]], "cat": "embutidos", "peso": "0.330 kg", "pm": 65, "pM": 55, "caja": 12, "desc": "Receta de la casa, ideal para asar."}, "p20": {"a": "Chorizo", "b": "Ranchero", "pres": "Fresco / Congelado", "est": "Crudo", "parte": "Trasera", "emp": [["Charola", "Variable", "0.330 kg"], ["Bolsa alto vacío", "Granel", "5.0 kg"]], "cat": "embutidos", "peso": "0.330 kg", "pm": 65, "pM": 55, "caja": 12, "desc": "Receta de la casa, ideal para asar."}, "p21": {"a": "Chuleta Ahumada", "b": "Rebanada", "pres": "Fresco / Congelado", "est": "Precocida", "parte": "Media", "emp": [["Charola", "4", "0.50 kg"], ["Bolsa alto vacío", "60", "7.0 kg"]], "cat": "precocidos", "peso": "0.50 kg", "pm": 130, "pM": 110, "caja": 12, "desc": "Precocido, solo calienta y sirve."}, "p22": {"a": "Costilla", "b": "Adobada", "pres": "Fresco / Congelado", "est": "Precocida", "parte": "Media", "emp": [["Charola", "Variable", "0.5 kg"], ["Bolsa alto vacío", "Variable", "1.0 kg"]], "cat": "precocidos", "peso": "0.5 kg", "pm": 130, "pM": 110, "caja": 12, "desc": "Precocido, solo calienta y sirve."}, "p23": {"a": "Costilla", "b": "BBQ", "pres": "Fresco / Congelado", "est": "Precocido", "parte": "Media", "emp": [["Charola", "Variable", "0.5 kg"], ["Bolsa alto vacío", "Variable", "1.0 kg"]], "cat": "precocidos", "peso": "0.5 kg", "pm": 130, "pM": 110, "caja": 12, "desc": "Precocido, solo calienta y sirve."}, "p24": {"a": "", "b": "Hamburguesa", "pres": "Fresco / Ambiente", "est": "Crudo", "parte": "Media", "emp": [["Charola", "3", "0.390 kg"], ["Bolsa pouch", "8", "1.0 kg"]], "cat": "embutidos", "peso": "0.390 kg", "pm": 75, "pM": 65, "caja": 12, "desc": "Receta de la casa, ideal para asar."}, "p25": {"a": "Tocino", "b": "Ahumado", "pres": "Fresco / Congelado", "est": "Precocida", "parte": "Centro", "emp": [["Charola", "Variable", "0.40 kg"], ["Bolsa alto vacío", "Entero", "4.50 kg"], ["Bolsa alto vacío", "Rebanado", "4.50 kg"]], "cat": "precocidos", "peso": "0.40 kg", "pm": 100, "pM": 85, "caja": 12, "desc": "Precocido, solo calienta y sirve."}, "p26": {"a": "Manteca", "b": "de Cerdo", "pres": "Fresco / Congelado", "est": "Precocida", "parte": "Todo", "emp": [["Bolsa de plástico", "1", "0.50 kg"], ["Bolsa de plástico", "1", "1.0 kg"], ["Cubeta", "1", "14.8 kg"]], "cat": "basicos", "peso": "0.50 kg", "pm": 35, "pM": 30, "caja": 12, "desc": "Indispensable en la cocina mexicana."}, "c0": {"a": "Chicharrón Crackling", "b": "Adobado", "pres": "Ambiente", "est": "Listo para comer", "parte": "Cuero", "emp": [["Bolsa", "1", "100 g"]], "cat": "botanas", "peso": "100 g", "pm": 45, "pM": 38, "caja": 24, "desc": "Sazonado con adobo, con un toque de chile."}, "c1": {"a": "Chicharrón Crackling", "b": "Natural", "pres": "Ambiente", "est": "Listo para comer", "parte": "Cuero", "emp": [["Bolsa", "1", "100 g"]], "cat": "botanas", "peso": "100 g", "pm": 45, "pM": 38, "caja": 24, "desc": "El sabor clásico, con su punto de sal."}, "c2": {"a": "Chicharrón Crackling", "b": "Salsas Negras", "pres": "Ambiente", "est": "Listo para comer", "parte": "Cuero", "emp": [["Bolsa", "1", "100 g"]], "cat": "botanas", "peso": "100 g", "pm": 45, "pM": 38, "caja": 24, "desc": "Intenso, con el sabor de las salsas negras."}};
+var CATN={"todos": "Todos", "cortes": "Cortes frescos", "marinados": "Marinados", "precocidos": "Precocidos", "embutidos": "Embutidos", "botanas": "Botanas", "basicos": "Básicos"};
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var KEY='lf-carrito', modo='casa', carrito={};
+  try{var g=JSON.parse(localStorage.getItem(KEY)||'null'); if(g&&g.items){carrito=g.items; modo=g.modo||'casa';}}catch(e){}
+  function guardar(){try{localStorage.setItem(KEY,JSON.stringify({items:carrito,modo:modo}))}catch(e){}}
+  function $mx(n){return '$'+n.toLocaleString('es-MX',{maximumFractionDigits:0})}
+  function precio(id){var p=PRODUCTOS[id]; return modo==='casa'?p.pm:p.pM*p.caja}
+  function unidad(id){var p=PRODUCTOS[id]; return modo==='casa'?'por pieza':'caja de '+p.caja+' · '+$mx(p.pM)+' c/u'}
+  function nombre(id){var p=PRODUCTOS[id]; return (p.a?p.a+' ':'')+p.b}
+  function imgDe(id){return $('.kc[data-id="'+id+'"] .kc-img img.foto')}
+  var lista0=$('#k-lista'), cards=$$('.kc',lista0), orig=cards.slice(), barra=$('#t-fab'), badge=$('#t-badge'), toastEl=$('#t-toast'), tt;
+  function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},1800)}
+  $$('img[data-from]').forEach(function(i){var s=imgDe(i.dataset.from);if(s){i.src=s.src;if(s.classList.contains('cover'))i.classList.add('cover')}});
+
+  function pintarPrecios(){$$('[data-precio]').forEach(function(e){var h=e.closest('[data-id]');e.textContent=$mx(precio(h.dataset.id))});
+    $$('[data-unidad]').forEach(function(e){var h=e.closest('[data-id]');e.textContent=unidad(h.dataset.id)});
+    $$('.t-sw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.modo===modo)});
+    $$('[data-neg]').forEach(function(e){e.hidden=modo!=='negocio'});
+    $('#t-modo-txt').textContent=modo==='casa'?'precios por pieza':'precios de mayoreo por caja';}
+  $$('.t-sw button').forEach(function(b){b.addEventListener('click',function(){if(modo===b.dataset.modo)return;modo=b.dataset.modo;guardar();pintarPrecios();pintarCarrito();aplicar();
+    toast(modo==='casa'?'Precios por pieza':'Precios de mayoreo por caja');})});
+
+  /* slider */
+  var sls=$$('.sl'),dts=$$('#k-dots button'),si=0,auto;
+  function ir(k){si=(k+sls.length)%sls.length;sls.forEach(function(s,j){s.hidden=j!==si});dts.forEach(function(d,j){d.classList.toggle('on',j===si);d.setAttribute('aria-current',j===si)})}
+  function reloj(){clearInterval(auto);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)auto=setInterval(function(){ir(si+1)},6000)}
+  $('#k-ant').onclick=function(){ir(si-1);reloj()};$('#k-sig').onclick=function(){ir(si+1);reloj()};
+  dts.forEach(function(d,j){d.onclick=function(){ir(j);reloj()}});
+  var sl=$('#k-slider');sl.addEventListener('mouseenter',function(){clearInterval(auto)});sl.addEventListener('mouseleave',reloj);sl.addEventListener('focusin',function(){clearInterval(auto)});
+  var x0=null;sl.addEventListener('pointerdown',function(e){x0=e.clientX});sl.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50){ir(si+(dx<0?1:-1));reloj()}});
+  ir(0);reloj();
+
+  /* filtros + paginación */
+  var POR=12,pag=1,q=$('#t-q'),fmin=$('#f-min'),fmax=$('#f-max'),num=$('#t-num'),vacio=$('#t-vacio'),pnav=$('#k-pag');
+  function val(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:''}
+  function aplicar(reset){if(reset)pag=1;
+    var t=(q.value||'').trim().toLowerCase(),c=val('f-cat'),o=val('f-orden'),mn=parseFloat(fmin.value),mx=parseFloat(fmax.value);
+    var L=orig.filter(function(e){var id=e.dataset.id,pr=precio(id);return (c==='todos'||e.dataset.cat===c)&&(!t||e.dataset.nom.indexOf(t)>-1)&&(isNaN(mn)||pr>=mn)&&(isNaN(mx)||pr<=mx)});
+    if(o==='rel')L.sort(function(a,b){return b.dataset.top-a.dataset.top});
+    if(o==='az')L.sort(function(a,b){return a.dataset.nom.localeCompare(b.dataset.nom,'es')});
+    if(o==='pa')L.sort(function(a,b){return precio(a.dataset.id)-precio(b.dataset.id)});
+    if(o==='pd')L.sort(function(a,b){return precio(b.dataset.id)-precio(a.dataset.id)});
+    var tp=Math.max(1,Math.ceil(L.length/POR));if(pag>tp)pag=tp;
+    orig.forEach(function(e){e.hidden=true});
+    L.forEach(function(e,i){lista0.appendChild(e);e.hidden=!(i>=(pag-1)*POR&&i<pag*POR)});
+    num.textContent=L.length+(L.length===1?' producto':' productos');vacio.hidden=L.length>0;
+    pnav.innerHTML='';if(tp>1){for(var k=1;k<=tp;k++){(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;if(k===pag){b.className='on';b.setAttribute('aria-current','page')}
+      b.onclick=function(){pag=k;aplicar();window.scrollTo({top:$('#catalogo').getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'})};pnav.appendChild(b)})(k)}}
+    var nf=(c!=='todos'?1:0)+(t?1:0)+(!isNaN(mn)||!isNaN(mx)?1:0);$('#k-btn-f').textContent='';$('#k-btn-f').insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Filtros'+(nf?' ('+nf+')':''));
+  }
+  q.addEventListener('input',function(){aplicar(true)});fmin.addEventListener('input',function(){aplicar(true)});fmax.addEventListener('input',function(){aplicar(true)});
+  $$('input[name="f-cat"],input[name="f-orden"]').forEach(function(r){r.addEventListener('change',function(){aplicar(true)})});
+  $('#k-limpiar').onclick=function(){q.value='';fmin.value='';fmax.value='';document.querySelector('input[name="f-cat"][value="todos"]').checked=true;document.querySelector('input[name="f-orden"][value="rel"]').checked=true;aplicar(true)};
+  var side=$('#k-side');
+  function filtros(o){side.classList.toggle('abierto',o);document.body.classList.toggle('t-lock',o);if(o)setTimeout(function(){$('#k-cerrar-f').focus()},60);else $('#k-btn-f').focus()}
+  $('#k-btn-f').onclick=function(){filtros(true)};$('#k-cerrar-f').onclick=function(){filtros(false)};$('#k-ver-res').onclick=function(){filtros(false)};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&side.classList.contains('abierto'))filtros(false)});
+
+  /* carrito */
+  var cart=$('#t-cart'), velo=$('#t-velo'), lista=$('#tc-lista'), abiertos=[];
+  function contar(){var n=0;for(var k in carrito)n+=carrito[k];return n}
+  function subtotal(){var s=0;for(var k in carrito)s+=precio(k)*carrito[k];return s}
+  function envio(){var s=subtotal();if(!s)return 0;return (modo==='negocio'||s>=800)?0:79}
+  function poner(id,n){if(n>0)carrito[id]=n;else delete carrito[id];guardar();pintarCarrito();}
+  function agregar(id,cant,msg){poner(id,(carrito[id]||0)+(cant||1));barra.classList.remove('bump');void barra.offsetWidth;barra.classList.add('bump');if(msg)toast(nombre(id)+' agregado');}
+  function pintarControles(){cards.forEach(function(c){var n=carrito[c.dataset.id]||0;$('[data-add]',c).hidden=n>0;var st=$('.kc-step',c);st.hidden=!n;$('[data-n]',st).textContent=n;c.classList.toggle('en',n>0)})}
+  function pintarCarrito(){
+    var n=contar();badge.textContent=n;barra.hidden=!n;document.body.classList.toggle('con-barra',n>0);
+    $('#t-barra-tot').textContent=$mx(subtotal());barra.setAttribute('aria-label','Ver carrito: '+n+(n===1?' producto':' productos')+', '+$mx(subtotal()));
+    pintarControles();
+    lista.innerHTML='';
+    Object.keys(carrito).forEach(function(id){
+      if(!PRODUCTOS[id]){delete carrito[id];return}
+      var li=document.createElement('li');li.className='tc-it';
+      var th=document.createElement('div');th.className='tc-th';var im=imgDe(id);
+      if(im){var c=document.createElement('img');c.src=im.src;c.alt='';if(im.classList.contains('cover'))c.className='cover';th.appendChild(c)}else{th.innerHTML='<span class="ph">LF</span>'}
+      var p=PRODUCTOS[id],mid=document.createElement('div');mid.className='tc-n';
+      mid.innerHTML=(p.a?p.a+' ':'')+'<b></b><small></small>';$('b',mid).textContent=p.b;$('small',mid).textContent=unidad(id);
+      var q2=document.createElement('div');q2.className='qty';q2.innerHTML='<button type="button" aria-label="Menos">−</button><input type="number" min="1" aria-label="Cantidad"><button type="button" aria-label="Más">+</button>';
+      var inp=$('input',q2);inp.value=carrito[id];mid.appendChild(q2);
+      $$('button',q2)[0].onclick=function(){poner(id,carrito[id]-1)};
+      $$('button',q2)[1].onclick=function(){poner(id,carrito[id]+1)};
+      inp.onchange=function(){poner(id,Math.max(0,parseInt(inp.value,10)||0))};
+      var r=document.createElement('div');r.className='tc-r';r.innerHTML='<b></b><button type="button" class="tc-del">Quitar</button>';
+      $('b',r).textContent=$mx(precio(id)*carrito[id]);$('.tc-del',r).onclick=function(){poner(id,0)};
+      li.appendChild(th);li.appendChild(mid);li.appendChild(r);lista.appendChild(li);
+    });
+    cart.classList.toggle('vacio',!n);
+    $('#tc-modo').innerHTML=modo==='casa'?'Comprando <b>para tu casa</b> · envío gratis desde $800':'Comprando <b>para tu negocio</b> · precios de mayoreo, envío sin costo';
+    $('#tc-sub').textContent=$mx(subtotal());var e=envio();$('#tc-env').textContent=e?$mx(e):'Gratis';$('#tc-tot').textContent=$mx(subtotal()+e);
+  }
+  function lock(){document.body.classList.toggle('t-lock',abiertos.length>0)}
+  function abrir(el,foco){abiertos.push({el:el,prev:document.activeElement});el.classList.add('on');el.setAttribute('aria-hidden','false');if(el===cart)velo.classList.add('on');lock();var f=foco||$('.t-x',el);if(f)setTimeout(function(){f.focus()},60);}
+  function cerrar(el){el=el||(abiertos.length&&abiertos[abiertos.length-1].el);if(!el)return;el.classList.remove('on');el.setAttribute('aria-hidden','true');if(el===cart)velo.classList.remove('on');
+    var i=-1;abiertos.forEach(function(a,k){if(a.el===el)i=k});var prev=i>-1?abiertos[i].prev:null;if(i>-1)abiertos.splice(i,1);lock();if(prev&&prev.focus&&document.contains(prev))prev.focus();}
+  barra.addEventListener('click',function(){abrir(cart)});
+  velo.addEventListener('click',function(){cerrar(cart)});
+  $$('[data-cerrar]').forEach(function(b){b.addEventListener('click',function(){cerrar(b.closest('.t-modal,.t-cart'))})});
+  $$('.t-modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)cerrar(m)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&abiertos.length)cerrar()});
+
+  $$('.sl').forEach(function(s){var id=s.dataset.id;$('[data-add]',s).addEventListener('click',function(){agregar(id,1,true)});$('[data-ver]',s).addEventListener('click',function(){ver(id)})});
+  cards.forEach(function(c){var id=c.dataset.id;
+    $('[data-add]',c).addEventListener('click',function(){agregar(id,1,true);var m=$('[data-mas]',c);setTimeout(function(){m.focus()},0)});
+    $('[data-mas]',c).addEventListener('click',function(){agregar(id,1)});
+    $('[data-menos]',c).addEventListener('click',function(){poner(id,(carrito[id]||0)-1);if(!carrito[id])$('[data-add]',c).focus()});
+    $$('[data-ver]',c).forEach(function(b){b.addEventListener('click',function(){ver(id)})});
+  });
+
+  /* vista rápida */
+  var verId=null,vq=$('#tv-qty');
+  function ver(id){verId=id;var p=PRODUCTOS[id];
+    var box=$('#tv-img');box.innerHTML='';var im=imgDe(id);
+    if(im){var c=document.createElement('img');c.src=im.src;c.alt=nombre(id);if(im.classList.contains('cover'))c.className='cover';box.appendChild(c)}
+    else{box.innerHTML='<span class="etq"><b></b><i>Foto pendiente</i></span>';$('b',box).textContent=nombre(id)}
+    $('#tv-cat').textContent=CATN[p.cat];var nm=$('#tv-nom');nm.textContent=(p.a?p.a+' ':'');var b=document.createElement('b');b.textContent=p.b;nm.appendChild(b);
+    $('#tv-desc').textContent=p.desc||'Producto empacado Las Fraguas, 100% carne de cerdo de planta tipo TIF.';
+    var sp=$('#tv-spec');sp.innerHTML='';[['Presentación',p.pres],['Estado',p.est],['Parte',p.parte]].forEach(function(s){var li=document.createElement('li');li.innerHTML='<b></b> ';$('b',li).textContent=s[0]+':';li.appendChild(document.createTextNode(s[1]));sp.appendChild(li)});
+    var tb=$('#tv-emp');tb.innerHTML='';p.emp.forEach(function(r){var tr=document.createElement('tr');r.forEach(function(x){var td=document.createElement('td');td.textContent=x;tr.appendChild(td)});tb.appendChild(tr)});
+    $('#tv-precio').textContent=$mx(precio(id));$('#tv-unidad').textContent=unidad(id);vq.value=1;
+    abrir($('#t-ver'));}
+  $('#tv-menos').onclick=function(){vq.value=Math.max(1,(parseInt(vq.value,10)||1)-1)};
+  $('#tv-mas').onclick=function(){vq.value=(parseInt(vq.value,10)||1)+1};
+  $('#tv-add').onclick=function(){agregar(verId,Math.max(1,parseInt(vq.value,10)||1),true);cerrar($('#t-ver'))};
+
+  /* checkout */
+  var chk=$('#t-check'),form=$('#tk-form'),paso=1,err=$('#tk-err');
+  function entrega(){return form.entrega.value} function pago(){return form.pago.value}
+  function costoEntrega(){return entrega()==='recoger'?0:envio()}
+  function mostrarPaso(n){paso=n;$$('.tk-paso',form).forEach(function(s){s.hidden=+s.dataset.p!==n});
+    $$('.tk-pasos li').forEach(function(l){var k=+l.dataset.p;l.classList.toggle('on',k===n);l.classList.toggle('hecho',k<n)});
+    $('#tk-atras').style.visibility=n===1?'hidden':'visible';$('#tk-sig').textContent=n===3?'Confirmar pedido · '+$mx(subtotal()+costoEntrega()):'Continuar';err.textContent='';
+    if(n===3)resumen();var f=$('.tk-paso[data-p="'+n+'"] input',form);if(f)setTimeout(function(){f.focus()},60);}
+  function resumen(){var r=$('#tk-res');r.innerHTML='';
+    [['Productos ('+contar()+')',$mx(subtotal())],['Entrega',costoEntrega()?$mx(costoEntrega()):'Gratis']].forEach(function(f){var d=document.createElement('div');d.className='tc-fila';d.innerHTML='<span></span><span></span>';d.children[0].textContent=f[0];d.children[1].textContent=f[1];r.appendChild(d)});
+    var t=document.createElement('div');t.className='tc-fila';t.innerHTML='<span>Total</span><b></b>';$('b',t).textContent=$mx(subtotal()+costoEntrega());r.appendChild(t);}
+  function req(ids){var ok=true;ids.forEach(function(id){var i=$('#'+id);var bad=!(i.value||'').trim();i.classList.toggle('mal',bad);if(bad)ok=false});return ok}
+  form.addEventListener('change',function(e){if(e.target.name==='entrega')$('#tk-dir').hidden=entrega()==='recoger';if(e.target.name==='pago')$('#tk-tarjeta').hidden=pago()!=='tarjeta';if(paso===3)mostrarPaso(3)});
+  $('#tk-atras').onclick=function(){if(paso>1)mostrarPaso(paso-1)};
+  form.addEventListener('submit',function(e){e.preventDefault();
+    if(paso===1){if(!req(['tk-nombre','tk-tel'])){err.textContent='Escribe tu nombre y un teléfono para contactarte.';return}if($('#tk-tel').value.replace(/\D/g,'').length<10){$('#tk-tel').classList.add('mal');err.textContent='El teléfono debe tener 10 dígitos.';return}mostrarPaso(2);return}
+    if(paso===2){if(entrega()==='domicilio'&&!req(['tk-calle','tk-col','tk-cp'])){err.textContent='Completa calle, colonia y código postal para el envío.';return}mostrarPaso(3);return}
+    if(pago()==='tarjeta'&&!req(['tk-card','tk-exp','tk-cvv'])){err.textContent='Completa los datos de la tarjeta (es una demostración, no se cobra).';return}
+    finalizar();});
+  function finalizar(){var folio='LF-'+String(Date.now()).slice(-6);$('#tk-folio').textContent=folio;
+    var L=['Hola Las Fraguas, quiero confirmar mi pedido '+folio+':',''];
+    Object.keys(carrito).forEach(function(id){L.push('• '+carrito[id]+' × '+nombre(id)+(modo==='negocio'?' (caja de '+PRODUCTOS[id].caja+')':'')+' — '+$mx(precio(id)*carrito[id]))});
+    L.push('','Total: '+$mx(subtotal()+costoEntrega()));
+    L.push('Nombre: '+$('#tk-nombre').value.trim()+($('#tk-neg').value.trim()?' ('+$('#tk-neg').value.trim()+')':''));
+    L.push('Entrega: '+(entrega()==='recoger'?'Recoger en sucursal':$('#tk-calle').value.trim()+', '+$('#tk-col').value.trim()+', CP '+$('#tk-cp').value.trim()));
+    L.push('Pago: '+({tarjeta:'Tarjeta',transferencia:'Transferencia',efectivo:'Efectivo contra entrega'})[pago()]);
+    $('#tk-wa').href='https://wa.me/524499117676?text='+encodeURIComponent(L.join('\n'));
+    form.hidden=true;$('.tk-pasos').hidden=true;$('#tk-ok').hidden=false;carrito={};guardar();pintarCarrito();setTimeout(function(){$('#tk-wa').focus()},60);}
+  $('#tc-ir').addEventListener('click',function(){if(!contar())return;cerrar(cart);form.hidden=false;$('.tk-pasos').hidden=false;$('#tk-ok').hidden=true;$$('.mal',form).forEach(function(i){i.classList.remove('mal')});$('#tk-dir').hidden=entrega()==='recoger';$('#tk-tarjeta').hidden=pago()!=='tarjeta';abrir(chk);mostrarPaso(1)});
+
+  pintarPrecios();pintarCarrito();aplicar();
+})();
+
+</script>
+
+<footer>
+  <div class="w">
+    <div class="marca cond" aria-hidden="true">Las Fraguas</div>
+    <div class="pieinfo"><span>© 2026 Grupo Agroalimentario Las Fraguas</span><a class="pielogo" href="#inicio" aria-label="Las Fraguas, ir arriba"><img src="assets/img/logo.png" alt="Grupo Agroalimentario Las Fraguas"></a><span>Aguascalientes, México</span></div>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/524499117676?text=Hola%20Las%20Fraguas%2C%20quiero%20informes" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+</body>
+</html>

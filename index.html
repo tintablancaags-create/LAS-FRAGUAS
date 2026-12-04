@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las Fraguas</title>
+<meta name="description" content="Grupo Agroalimentario Las Fraguas: carne de cerdo y chicharrón de Aguascalientes. Planta tipo TIF, 100% cerdo mexicano. Mayoreo y menudeo.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+@font-face{font-family:"Archivo";src:url(assets/fonts/258a93fe93.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:"Faustina";src:url(assets/fonts/c657858992.woff2) format("woff2");font-weight:300 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Faustina";src:url(assets/fonts/fa998b7a8d.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Liter";src:url(assets/fonts/bf97c0bc1b.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* Layout: revista de comida — tipografía condensada gigante, fotos recortadas encima del texto, campos de color de marca a sangre, índice editorial */
+:root{
+  --papel:#FFFFFF;
+  --tinta:#15120F;
+  --tinta-2:#5B544D;
+  --linea:#15120F;
+  --suave:#EFEBE6;
+  --flama:#F2962B;
+  --brasa:#D2452A;
+  --negro:#15120F;
+  --sobre-negro:#F4EFE9;
+  --wa:#1FA855;
+  --f-cond:"Archivo", "Arial Narrow", Impact, sans-serif;
+  --f-serif:"Faustina", Georgia, "Times New Roman", serif;
+  --f-texto:"Liter", "Helvetica Neue", Arial, sans-serif;
+  --f-ui:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --papel:#12100E; --tinta:#F4EFE9; --tinta-2:#ADA49A; --linea:#F4EFE9; --suave:#1E1B18; --negro:#080706; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --papel:#12100E; --tinta:#F4EFE9; --tinta-2:#ADA49A; --linea:#F4EFE9; --suave:#1E1B18; --negro:#080706; color-scheme:dark }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--papel);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.55;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--papel)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flama);outline-offset:3px}
+.w{max-width:1320px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.cond{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
+.serif{font-family:var(--f-serif);font-weight:500;font-style:italic;letter-spacing:-.005em}
+.label,.btn,.lnk,.top,.desc a,.indice th,.campo label,.info a,.ficha span,.cuatro small{font-family:var(--f-ui)}
+.label{font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+section{scroll-margin-top:70px}
+
+/* Barra superior */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--papel);border-bottom:1.5px solid var(--linea)}
+.top .w{display:flex;align-items:center;gap:28px;padding-block:10px}
+.top img{height:38px;display:block}
+.top nav{display:flex;gap:26px;margin-left:auto}
+.top nav a,.top .tel{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.top nav a:hover{color:var(--brasa)}
+.top .tel{background:var(--tinta);color:var(--papel);padding:.65em 1.1em;border-radius:999px;white-space:nowrap}
+@media (max-width:900px){.top nav{display:none}.top .tel{margin-left:auto}}
+
+/* Portada */
+.hero{position:relative;padding-block:18px 56px;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;border-bottom:1.5px solid var(--linea);padding-bottom:12px}
+.titulo{position:relative;margin-top:clamp(36px,5vw,64px);--fs:clamp(5.5rem,17vw,15rem);--sz:clamp(78px,9.6vw,158px)}
+.titulo h1{font-size:var(--fs);position:relative;z-index:1}
+.titulo h1 span{display:block}
+.titulo h1 .b{color:var(--brasa)}
+.titulo .plato{position:absolute;z-index:2;left:calc(var(--fs) * 3.45 + 16px);top:-12%;height:124%}
+.titulo .corte{display:block;height:100%;width:auto;transform:rotate(10deg);filter:drop-shadow(0 24px 30px rgba(0,0,0,.28));animation:cae 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cae{from{transform:translateY(-30px) rotate(20deg)}to{transform:rotate(10deg)}}
+.titulo h1 .l1{position:relative;width:max-content}
+.titulo .sello{position:absolute;z-index:3;left:calc(var(--sz) * -0.4);top:11%;width:var(--sz);height:var(--sz);letter-spacing:0;border-radius:50%;background:var(--flama);color:#15120F;display:grid;place-items:center;text-align:center;font-family:var(--f-cond);font-stretch:75%;font-weight:800;text-transform:uppercase;line-height:1;font-size:calc(var(--sz) * .118);transform:rotate(-12deg);animation:gira 18s linear infinite}
+@keyframes gira{to{transform:rotate(348deg)}}
+.bajo{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-top:34px;align-items:center}
+.bajo .serif{font-size:clamp(1.7rem,3.4vw,2.9rem);line-height:1.08;font-style:italic}
+.bajo p.txt{color:var(--tinta-2);max-width:32em}
+.acc{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--tinta);color:var(--papel);text-decoration:none;font-weight:700;padding:.95em 1.5em;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--brasa);color:#fff}
+.lnk{font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.lnk:hover{color:var(--brasa)}
+@media (max-width:760px){
+  .titulo .plato{left:auto;right:0;top:-12%;height:76%}
+  .titulo .corte{transform:rotate(16deg);animation:none}
+  .titulo .sello{left:calc(var(--sz) * -1.12);top:2%}
+  .bajo{grid-template-columns:1fr;gap:18px;margin-top:48px}
+}
+
+/* Cinta */
+
+/* Portada oscura (mismo fondo que la sección Crackling) */
+body::before{background:var(--negro)}
+.top{background:var(--negro);color:var(--sobre-negro);border-bottom:1px solid rgba(244,239,233,.14)}
+.top nav a:hover{color:var(--flama)}
+.top .tel{background:var(--flama);color:#15120F}
+.hero{background:var(--negro);color:var(--sobre-negro);isolation:isolate}
+.hero .meta{border-bottom-color:rgba(244,239,233,.3);color:#C9BFB4}
+.hero .fondo{position:absolute;left:50%;top:clamp(90px,14vw,190px);transform:translateX(-50%);font-size:clamp(9rem,36vw,32rem);color:transparent;-webkit-text-stroke:2px rgba(242,150,43,.5);white-space:nowrap;pointer-events:none;user-select:none;z-index:0}
+.hero .w{position:relative;z-index:1}
+.hero .titulo h1 .l1{color:var(--sobre-negro)}
+.hero .titulo h1 .b{color:var(--flama)}
+.hero .titulo .sello{background:none;border-radius:0;width:calc(var(--sz) * 1.18);height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.hero .titulo .corte{filter:drop-shadow(0 30px 40px rgba(0,0,0,.65))}
+.hero .bajo p.txt{color:#C9BFB4}
+.hero .bajo{margin-top:clamp(48px,8vw,120px)}
+.hero .btn{background:var(--flama);color:#15120F}
+.hero .btn:hover{background:#fff;color:#15120F}
+.hero .lnk:hover{color:var(--flama)}
+.cinta{background:var(--brasa);color:#15120F;overflow:hidden;border-block:0}
+.cinta .pista{display:flex;width:max-content;animation:corre 26s linear infinite}
+.cinta span{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,3.4vw,2.6rem);padding:.35em 0;white-space:nowrap}
+.cinta i{font-style:normal;color:#fff;margin:0 .6em}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* Manifiesto */
+.manif{background:var(--flama);color:#15120F;padding-block:48px 80px}
+.manif .label{display:block;margin-bottom:26px}
+.manif blockquote{margin:0;font-family:var(--f-serif);font-style:italic;font-weight:500;letter-spacing:-.015em;font-size:clamp(2.1rem,5.4vw,5rem);line-height:1.02;max-width:16ch;text-wrap:balance}
+.manif blockquote em{color:#fff}
+.galeria{overflow:hidden;margin-block:48px 56px}
+.galeria .pista{display:flex;gap:16px;width:max-content;animation:desliza 40s linear infinite}
+.galeria:hover .pista{animation-play-state:paused}
+.galeria img{height:clamp(180px,22vw,300px);width:auto;aspect-ratio:4/3;object-fit:cover;display:block;flex:none}
+.galeria img.alta{aspect-ratio:3/4}
+@keyframes desliza{to{transform:translateX(calc(-50% - 8px))}}
+.cuatro{display:grid;grid-template-columns:repeat(4,1fr);margin-top:0;border-top:2px solid #15120F}
+.cuatro div{padding:14px 14px 0 0;border-right:2px solid #15120F}
+.cuatro div:last-child{border-right:0}
+.cuatro b{display:block;font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(1.7rem,3.6vw,3rem);line-height:.9}
+.cuatro small{font-size:.85rem;font-weight:500}
+.cuatro div+div{padding-left:14px}
+@media (max-width:700px){.cuatro{grid-template-columns:1fr 1fr}.cuatro div:nth-child(2){border-right:0}.cuatro div:nth-child(3){padding-left:0}.cuatro div:nth-child(n+3){border-top:2px solid #15120F;margin-top:14px}}
+
+/* Compromiso */
+.comp{padding-block:48px 100px}
+.comp .rej{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.comp .izq{grid-column:2/6}
+.comp .der{grid-column:6/12}
+.comp h2{font-size:clamp(3.4rem,8vw,7.5rem)}
+.comp .der p{font-size:1.12rem;color:var(--tinta-2)}
+.comp .der p+p{margin-top:16px}
+.comp .der p:first-child::first-letter{font-family:var(--f-serif);font-weight:700;font-style:italic;float:left;font-size:5.2rem;line-height:.8;padding:6px 10px 0 0;color:var(--brasa)}
+.cita{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.45rem,2.6vw,2.1rem);line-height:1.08;margin-top:30px;color:var(--tinta)}
+.pil{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1.5px solid var(--linea)}
+.pil div{padding:22px 26px 0 0}
+.pil div+div{border-left:1.5px solid var(--linea);padding-left:26px}
+.pil h3{font-family:var(--f-cond);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:1.6rem;line-height:1;margin-bottom:10px}
+.pil p{color:var(--tinta-2);font-size:.97rem}
+@media (max-width:860px){.comp .izq,.comp .der{grid-column:1/-1;padding-left:0}.pil{grid-template-columns:1fr}.pil div+div{border-left:0;padding-left:0;border-top:1.5px solid var(--linea);margin-top:22px}}
+
+/* Proceso */
+.proc{padding-block:100px 36px}
+.proc .cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-bottom:1.5px solid var(--linea);padding-bottom:16px}
+.proc .cab h2{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.7rem,3.3vw,2.6rem);line-height:1}
+.proc ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:p}
+.proc li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;counter-increment:p;min-width:0}
+.proc li .ico{height:clamp(96px,10vw,140px);display:flex;align-items:flex-end;justify-content:center;margin-bottom:14px}
+.proc li .ico img{max-height:100%;max-width:100%;width:auto;display:block;transition:transform .3s}
+.proc li:hover .ico img{transform:translateY(-6px)}
+.proc li::before{content:counter(p,decimal-leading-zero);order:1;font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:1.05rem;color:var(--brasa)}
+.proc li .ico{order:0}.proc li h3{order:2}.proc li p{order:3}
+.proc li h3{font-size:clamp(1.9rem,3vw,2.8rem)}
+.proc li p{color:var(--tinta-2);max-width:22em;font-size:.98rem}
+@media (max-width:860px){.proc ol{grid-template-columns:1fr 1fr;row-gap:48px}}
+@media (max-width:420px){.proc ol{grid-template-columns:1fr}}
+
+/* Chicharrón */
+.chi{background:var(--negro);color:var(--sobre-negro);padding-block:90px 100px;position:relative;overflow:hidden}
+.chi .fondo{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:clamp(7rem,27vw,26rem);color:transparent;-webkit-text-stroke:2px rgba(242,150,43,.55);white-space:nowrap;pointer-events:none;user-select:none}
+.chi .rej{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.chi .prod{position:relative;min-width:0;padding:30px 0 20px}
+.chi .prod img{position:relative;display:block;width:min(520px,86%);height:auto;transform:rotate(-9deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.st{position:absolute;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-cond);font-stretch:70%;font-weight:900;text-transform:uppercase;font-size:1.35rem;line-height:.95;text-align:center}
+.st.n{background:var(--flama);color:#15120F;right:8%;top:0;transform:rotate(10deg)}
+.st.a{background:var(--brasa);color:#fff;right:24%;bottom:0;transform:rotate(-8deg);font-size:1.1rem}
+.st.sn{background:#15120F;color:var(--flama);border:2px solid var(--flama);right:0;top:42%;transform:rotate(6deg);font-size:1.1rem}
+.chi h2{font-size:clamp(3.6rem,8vw,7rem);color:var(--flama)}
+.chi h2 small{display:block;color:var(--sobre-negro);font-size:.42em;letter-spacing:.02em;margin-bottom:6px}
+.chi .txt{margin-top:22px;color:#C9BFB4;max-width:30em;font-size:1.08rem}
+.ficha{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;margin-top:30px;border-top:1px solid rgba(244,239,233,.3)}
+.ficha div{padding:12px 26px 0 0}
+.ficha div+div{padding-left:26px;border-left:1px solid rgba(244,239,233,.3)}
+.ficha b{display:block;font-family:var(--f-cond);font-stretch:62%;font-weight:900;font-size:2.2rem;line-height:1;text-transform:uppercase}
+.ficha span{font-size:.8rem;color:#ADA49A}
+.chi .btn{background:var(--flama);color:#15120F;margin-top:30px}
+.chi .btn:hover{background:#fff}
+.fotos{position:relative;display:grid;grid-template-columns:5fr 4fr;gap:20px;margin-top:80px;align-items:start}
+.fotos figure{margin:0;min-width:0}
+.fotos img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
+.fotos figure:last-child{margin-top:90px}
+.fotos figure:last-child img{aspect-ratio:4/5}
+.fotos figcaption{font-family:var(--f-serif);font-style:italic;font-size:1.1rem;margin-top:10px;color:#C9BFB4}
+@media (max-width:860px){.chi .rej{grid-template-columns:1fr}.chi .prod{padding:10px 0 30px;max-width:460px;margin:0 auto}.chi .prod img{width:78%}.st{width:92px;height:92px;font-size:1.05rem}.fotos{grid-template-columns:1fr 1fr;margin-top:50px}.fotos figure:last-child{margin-top:50px}.ficha div{padding-right:14px}.ficha div+div{padding-left:14px}.ficha b{font-size:1.7rem}}
+
+/* Productos */
+.prods{padding-block:36px 100px}
+.prods .cab{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:40px}
+.prods h2{font-size:clamp(3.4rem,8vw,7.5rem)}
+.prods .rej{display:grid;grid-template-columns:7fr 5fr;gap:44px}
+.temporada{position:relative;margin:0;min-width:0}
+.temporada img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block}
+.temporada figcaption{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1.5px solid var(--linea);margin-top:14px;padding-top:12px;flex-wrap:wrap}
+.temporada figcaption b{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:1}
+.temporada figcaption span{font-family:var(--f-serif);font-style:italic;font-size:1.1rem}
+.temporada .tag{position:absolute;top:16px;left:16px;background:var(--brasa);color:#fff;padding:.4em .8em}
+.indice{min-width:0}
+.indice table{width:100%;border-collapse:collapse}
+.indice th{text-align:left;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:0 0 10px;border-bottom:1.5px solid var(--linea)}
+.indice td{padding:16px 0;border-bottom:1.5px solid var(--linea);vertical-align:baseline}
+.indice td:first-child{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.3rem;line-height:1;width:48%}
+.indice td:last-child{font-family:var(--f-serif);font-style:italic;font-size:1.05rem;color:var(--tinta-2)}
+.desc{display:grid;gap:0;margin-top:34px}
+.desc a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;padding:16px 0;border-bottom:1.5px solid var(--linea);font-weight:700;font-size:1.1rem}
+.desc a span{font-weight:400;color:var(--tinta-2);font-size:.85rem}
+.desc a:hover{color:var(--brasa)}
+.nota{font-size:.82rem;color:var(--tinta-2);margin-top:14px}
+@media (max-width:860px){.prods .rej{grid-template-columns:1fr}}
+
+/* Mayoreo */
+.may{background:var(--brasa);color:#fff;padding-block:90px}
+.may h2{font-size:clamp(3.6rem,10vw,9.5rem)}
+.may .giros{font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.45rem,2.9vw,2.5rem);line-height:1.15;margin-top:30px;max-width:24ch}
+.may .giros i{font-style:normal;color:#15120F}
+.may .pie{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:44px;border-top:2px solid #fff;padding-top:20px}
+.may p{max-width:34em;color:#FFE6DB}
+.may .btn{background:#fff;color:var(--brasa)}
+.may .btn:hover{background:#15120F;color:#fff}
+
+/* Contacto */
+.con{padding-block:100px 80px}
+.con h2{font-size:clamp(4.4rem,15vw,14rem)}
+.con .num{display:inline-block;font-family:var(--f-serif);font-style:italic;font-weight:500;font-size:clamp(1.8rem,4.4vw,3.8rem);line-height:1;margin-top:14px;text-decoration:none;border-bottom:3px solid var(--flama)}
+.con .num:hover{color:var(--brasa)}
+.con .rej{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;margin-top:60px}
+form{display:grid;gap:22px;min-width:0}
+.campo{display:grid;gap:4px}
+.campo label{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:1.15rem;color:var(--tinta);background:transparent;border:0;border-bottom:1.5px solid var(--linea);padding:.5em 0;width:100%;border-radius:0}
+.campo select option{color:#15120F}
+.campo textarea{min-height:90px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-bottom:3px solid var(--brasa)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+form .btn{justify-self:start;background:var(--wa);color:#fff}
+form .nt{font-size:.85rem;color:var(--tinta-2)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:30px 26px;align-content:start;min-width:0}
+.info div{border-top:1.5px solid var(--linea);padding-top:12px}
+.info .label{display:block;margin-bottom:8px}
+.info p{color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.info a{font-weight:700;color:var(--tinta)}
+.info .redes{display:flex;gap:12px}
+.info .redes a{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--linea);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.info .redes a:hover{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.info .redes svg{width:22px;height:22px}
+@media (max-width:860px){.con .rej{grid-template-columns:1fr}.dos{grid-template-columns:1fr}}
+@media (max-width:440px){.info{grid-template-columns:1fr}}
+
+/* Puntos de venta */
+.pv{padding-block:20px 90px}
+.pv .cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.pv h2{font-size:clamp(3rem,7vw,6.4rem)}
+.pv .cab p{max-width:30em;color:var(--tinta-2)}
+.pv .mapa{position:relative;display:block;border:1.5px solid var(--linea);overflow:hidden;text-decoration:none}
+.pv .mapa img{display:block;width:100%;height:clamp(260px,38vw,520px);object-fit:cover;object-position:28% 50%;transition:transform .6s}
+.pv .mapa:hover img{transform:scale(1.03)}
+.pv .mapa .ver{position:absolute;left:18px;bottom:18px;background:var(--negro);color:#F4EFE9;font-family:var(--f-ui);font-weight:700;padding:.9em 1.3em;border-radius:999px}
+.pv .mapa:hover .ver{background:var(--brasa)}
+
+/* Pie */
+footer{border-top:1.5px solid var(--linea);padding-block:28px 40px;overflow:hidden}
+footer .marca{font-size:clamp(3rem,17.5vw,17rem);color:transparent;-webkit-text-stroke:1.5px var(--tinta);white-space:nowrap;text-align:center}
+footer .pieinfo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin-top:22px;font-size:.85rem;color:var(--tinta-2)}
+footer .pieinfo span:last-child{text-align:right}
+footer .pielogo img{height:clamp(56px,6vw,78px);width:auto;display:block}
+@media (max-width:640px){footer .pieinfo{grid-template-columns:1fr;justify-items:center;text-align:center}footer .pieinfo span:last-child{text-align:center}footer .pielogo{order:-1}}
+
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.wa svg{width:30px;height:30px}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.3c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.4H7.5V14h2.7v8h3.3Z"/></symbol>
+</svg>
+
+<!--NAV-->
+<header class="top">
+  <div class="w">
+    <a href="#inicio" aria-label="Las Fraguas, inicio"><img src="assets/img/logo.png" alt="Grupo Agroalimentario Las Fraguas"></a>
+    <nav aria-label="Principal">
+      <a href="#inicio" aria-current="page" style="color:var(--flama)">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="productos.html">Tienda</a>
+      <a href="mayoreo.html">Mayoreo</a>
+      <a href="recetas.html">Recetas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="tel" href="https://wa.me/524499117676" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+    <button type="button" class="hambur" id="hambur" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span></button>
+  </div>
+  <div class="menu-movil" id="menu-movil" role="navigation" aria-label="Menú">
+      <a href="#inicio" aria-current="page" style="color:var(--flama)">Inicio</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="productos.html">Tienda</a>
+      <a href="mayoreo.html">Mayoreo</a>
+      <a href="recetas.html">Recetas</a>
+      <a href="#contacto">Contacto</a>
+    <a class="mm-wa" href="https://wa.me/524499117676" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos por WhatsApp</a>
+  </div>
+</header>
+<style>
+.top .tel{display:inline-flex;align-items:center;gap:8px}
+.top .tel svg{width:18px;height:18px}
+.hambur{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(244,239,233,.35);background:transparent;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.hambur span{display:block;width:20px;height:2px;background:#F4EFE9;border-radius:2px;transition:transform .3s,opacity .2s}
+.hambur[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hambur[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hambur[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.top .menu-movil{display:none}
+@media (max-width:900px){
+  .top nav[aria-label="Principal"]{display:none}
+  .top .tel{margin-left:auto;padding:.6em 1em}
+  .hambur{display:flex}
+  .top .menu-movil{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:var(--negro);border-bottom:1px solid rgba(244,239,233,.14);padding:8px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .35s ease,opacity .25s,visibility .35s}
+  .top .menu-movil.on{max-height:80vh;opacity:1;visibility:visible}
+  .menu-movil a{font-family:var(--f-cond);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:2.4rem;line-height:1;text-decoration:none;color:#F4EFE9;padding:12px 0;border-bottom:1px solid rgba(244,239,233,.12)}
+  .menu-movil a[aria-current]{color:var(--flama)!important}
+  .menu-movil .mm-wa{margin-top:16px;border:0;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-family:var(--f-ui);font-stretch:normal;font-weight:700;text-transform:none;font-size:1rem;background:var(--wa);color:#fff;padding:.85em 1.3em;border-radius:999px}
+  .menu-movil .mm-wa svg{width:20px;height:20px}
+}
+@media (max-width:400px){.top .tel{font-size:0;gap:0;padding:0;width:46px;height:46px;justify-content:center}.top .tel svg{width:22px;height:22px}}
+</style>
+<script>
+(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(e){}
+function arriba(){var h=location.hash.replace('#','');var el=h&&h!=='inicio'&&document.getElementById(h);if(el){el.scrollIntoView()}else{window.scrollTo(0,0)}}
+arriba();window.addEventListener('load',arriba);window.addEventListener('pageshow',arriba);setTimeout(arriba,60);})();
+</script>
+<script>
+(function(){var b=document.getElementById('hambur'),m=document.getElementById('menu-movil');if(!b)return;
+function set(o){m.classList.toggle('on',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')}
+b.addEventListener('click',function(){set(!m.classList.contains('on'))});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+<!--/NAV-->
+<main id="inicio">
+  <section class="hero">
+    <div class="fondo cond" aria-hidden="true">Cerdo</div>
+    <div class="w">
+      <div class="titulo">
+        <h1 class="cond"><span class="l1">Las</span><span class="b">Fraguas</span></h1>
+        <div class="plato"><img class="corte" src="assets/img/chuletas-de-cerdo-a-la-parrilla-las-fraguas.webp" alt="Chuletas de cerdo Las Fraguas sobre tabla de madera"><img class="sello" src="assets/img/carne-de-cerdo-premium-las-fraguas.webp" alt="Producto calidad premium"></div>
+      </div>
+      <div class="bajo">
+        <p class="serif">La mejor carne de cerdo, igual en cada pedido.</p>
+        <div>
+          <p class="txt">Cuidamos a nuestros cerdos, los procesamos en planta tipo TIF y te entregamos cortes y chicharrón con la misma calidad, siempre.</p>
+          <div class="acc">
+            <a class="btn" href="#productos">Ver productos</a>
+            <a class="lnk" href="mayoreo.html">Venta a mayoreo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compromiso" class="comp">
+    <div class="w">
+      <div class="rej">
+        <div class="izq">
+          <span class="label">Nuestro compromiso</span>
+          <h2 class="cond" style="margin-top:14px">Empieza con el cerdo</h2>
+        </div>
+        <div class="der">
+          <p>En Las Fraguas la calidad no se improvisa en el mostrador. Empieza mucho antes, con cerdos que reciben un cuidado excepcional, buena alimentación y un trato responsable.</p>
+          <p>Después, cada pieza pasa por nuestra planta tipo TIF, donde controlamos la inocuidad en cada paso. El resultado es una carne en la que tú, tu familia o tu negocio pueden confiar.</p>
+          <p class="cita">“Un cerdo bien cuidado da una carne mejor.”</p>
+        </div>
+      </div>
+      <div class="pil">
+        <div><h3>Bienestar animal</h3><p>Crianza cuidada y responsable, porque el sabor empieza en la granja.</p></div>
+        <div><h3>Planta tipo TIF</h3><p>Procesos bajo estándares tipo Inspección Federal que garantizan la inocuidad.</p></div>
+        <div><h3>Homogeneidad</h3><p>Presentación, sabor, tamaño y rendimiento idénticos, ideal para negocios.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="manif" aria-label="Nuestra promesa">
+    <div class="w">
+      <span class="label">Nuestra promesa</span>
+      <blockquote>Tu carne siempre <em>igual.</em> Pedido tras pedido.</blockquote>
+    </div>
+    <div class="galeria"><div class="pista"><img src="assets/img/chicharron-de-cerdo-en-tazon-las-fraguas.webp" alt="Chicharrón adobado con limones" class=""><img src="assets/img/lomo-de-cerdo-las-fraguas.webp" alt="Lomo mechado de temporada" class=""><img src="assets/img/chuletas-de-cerdo-las-fraguas.jpg" alt="Chuletas de cerdo frescas" class="alta"><img src="assets/img/productos-empacados-de-cerdo-las-fraguas.webp" alt="Chicharrón Crackling Natural y Adobado" class=""><img src="assets/img/bolsa-chicharron-de-cerdo-las-fraguas.webp" alt="Chicharrón natural servido" class="alta"></div></div>
+    <div class="w">
+      <div class="cuatro">
+        <div><b>Sabor</b><small>El mismo en cada pieza</small></div>
+        <div><b>Presentación</b><small>Cortes uniformes</small></div>
+        <div><b>Tamaño</b><small>Homogéneo</small></div>
+        <div><b>Rendimiento</b><small>Predecible en tu cocina</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proc" aria-labelledby="t-proc">
+    <div class="w">
+      <div class="cab"><h2 id="t-proc">Del campo a tu cocina</h2><span class="label">Nuestro proceso</span></div>
+      <ol>
+        <li><div class="ico"><img src="assets/img/granja-de-cerdos-las-fraguas.png" alt="Cerditos"></div><h3 class="cond">Crianza</h3><p>Cerdos mexicanos con alimentación y cuidado excepcionales.</p></li>
+        <li><div class="ico"><img src="assets/img/icono-cerdo.png" alt="Silueta de cerdo"></div><h3 class="cond">Sacrificio</h3><p>En planta tipo TIF, con estrictos controles sanitarios.</p></li>
+        <li><div class="ico"><img src="assets/img/icono-piezas.png" alt="Cerdo dividido en cortes"></div><h3 class="cond">Despiezado</h3><p>Cortes precisos y uniformes, hechos por personal especializado.</p></li>
+        <li><div class="ico"><img src="assets/img/carne-de-cerdo-premium-las-fraguas.webp" alt="Sello Producto Calidad Premium"></div><h3 class="cond">Empacado</h3><p>Empaque higiénico que conserva la frescura hasta tu cocina.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="productos" class="prods">
+    <div class="w">
+      <div class="cab">
+        <h2 class="cond">Carne de cerdo</h2>
+        <span class="label">Cortes frescos · Temporada</span>
+      </div>
+      <div class="rej">
+        <figure class="temporada">
+          <img src="assets/img/lomo-de-cerdo-las-fraguas.webp" alt="Lomo de cerdo mechado con arándanos">
+          <span class="tag label">Temporada navideña</span>
+          <figcaption><b>Lomo mechado</b><span>Un festín para tu cena de fin de año.</span></figcaption>
+        </figure>
+        <div class="indice">
+          <table>
+            <thead><tr><th>Corte</th><th>Ideal para</th></tr></thead>
+            <tbody>
+              <tr><td>Chuleta</td><td>A la plancha o asada</td></tr>
+              <tr><td>Lomo</td><td>Al horno o mechado</td></tr>
+              <tr><td>Pierna</td><td>Horneada o adobada</td></tr>
+              <tr><td>Costilla</td><td>Asada o en salsa</td></tr>
+            </tbody>
+          </table>
+          <div class="desc">
+            <a href="https://lasfraguas.mx/files/Las_Fraguas_Catalogo.pdf" target="_blank" rel="noopener">Catálogo completo <span>PDF ↗</span></a>
+            <a href="https://lasfraguas.mx/files/Recetario_de_Cerdo.pdf" target="_blank" rel="noopener">Recetario de cerdo <span>PDF ↗</span></a>
+            <a href="https://wa.me/524499117676?text=Hola%2C%20quiero%20pedir%20lomo%20mechado" target="_blank" rel="noopener">Apartar lomo mechado <span>WhatsApp ↗</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chicharron" class="chi">
+    <div class="fondo cond" aria-hidden="true">Crackling</div>
+    <div class="w">
+      <div class="rej">
+        <div class="prod">
+          <img src="assets/img/chicharron-crackling-bolsa-las-fraguas.webp" alt="Bolsa de Chicharrón Crackling Las Fraguas sabor Adobado">
+          <div class="st n">Natural</div>
+          <div class="st a">Adobado</div>
+          <div class="st sn">Salsas<br>negras</div>
+        </div>
+        <div>
+          <span class="label" style="color:var(--flama)">Botana 100% cerdo</span>
+          <h2 class="cond" style="margin-top:14px"><small>Chicharrón</small>Crackling</h2>
+          <p class="txt">Crujiente, ligero y hecho con la misma carne de cerdo que nos distingue. En tres sabores: Natural, con su punto de sal; Adobado, con un toque de chile; y Salsas Negras, intenso y especiado.</p>
+          <div class="ficha">
+            <div><b>100 g</b><span>Contenido</span></div>
+            <div><b>100%</b><span>Cerdo mexicano</span></div>
+            <div><b>Premium</b><span>Calidad</span></div>
+          </div>
+          <a class="btn" href="https://wa.me/524499117676?text=Hola%2C%20me%20interesa%20el%20Chicharr%C3%B3n%20Crackling" target="_blank" rel="noopener">Quiero chicharrón</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mayoreo" class="may">
+    <div class="w">
+      <span class="label">Para tu negocio</span>
+      <h2 class="cond" style="margin-top:14px">¿Tienes un negocio?</h2>
+      <p class="giros">Carnicerías <i>/</i> restaurantes <i>/</i> taquerías <i>/</i> tiendas <i>/</i> hoteles <i>/</i> distribuidores</p>
+      <div class="pie">
+        <p>Volumen constante, precios de mayoreo y una carne que rinde igual en cada pedido. Cuéntanos qué necesitas y te enviamos una cotización.</p>
+        <a class="btn" href="#contacto">Pedir cotización</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="con">
+    <div class="w">
+      <span class="label">Contacto</span>
+      <h2 class="cond" style="margin-top:14px">Hablemos.</h2>
+      <a class="num" href="https://wa.me/524499117676" target="_blank" rel="noopener">WhatsApp 449 911 7676</a>
+      <div class="rej">
+        <form id="f">
+          <div class="dos">
+            <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" required autocomplete="name"></div>
+            <div class="campo"><label for="f-negocio">Negocio (opcional)</label><input id="f-negocio" name="negocio"></div>
+          </div>
+          <div class="campo"><label for="f-tipo">Me interesa</label>
+            <select id="f-tipo" name="tipo">
+              <option>Compra a mayoreo</option><option>Compra para casa</option><option>Chicharrón Crackling</option><option>Lomo mechado de temporada</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="campo"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" placeholder="Productos y cantidades"></textarea></div>
+          <button class="btn" type="submit">Enviar por WhatsApp</button>
+          <p class="nt" id="f-nt">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+        </form>
+        <div class="info">
+          <div><span class="label">Horario de ventas</span><p>Lun a vie 9:00–17:30<br>Sábado 9:00–14:00</p></div>
+          <div><span class="label">Correo</span><p>ventas@lasfraguas.mx</p></div>
+          <div><span class="label">Dirección</span><p>Av. Canal Interceptor 311, Planta Alta. Fracc. Las Arboledas, C.P. 20020, Aguascalientes.</p><p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=Av.+Canal+Interceptor+311+Las+Arboledas+Aguascalientes" target="_blank" rel="noopener">Ver mapa ↗</a></p></div>
+          <div><span class="label">Redes</span><p class="redes"><a href="https://www.instagram.com/lasfraguas_ga/" target="_blank" rel="noopener" aria-label="Instagram @lasfraguas_ga"><svg><use href="#i-ig"/></svg></a><a href="https://www.facebook.com/lasfraguas" target="_blank" rel="noopener" aria-label="Facebook @lasfraguas"><svg><use href="#i-fb"/></svg></a></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="puntos" class="pv">
+    <div class="w">
+      <div class="cab">
+        <div>
+          <span class="label">Puntos de venta</span>
+          <h2 class="cond" style="margin-top:14px">¿Dónde comprar?</h2>
+        </div>
+        <p>Encuentra nuestra carne de cerdo y el Chicharrón Crackling en tiendas de Aguascalientes y sus alrededores. Busca el logo de Las Fraguas en el mapa.</p>
+      </div>
+      <a class="mapa" href="https://www.google.com/maps/d/viewer?mid=1956QC7rwY0Kjcbl6qmcFuAXuXf51zxQ" target="_blank" rel="noopener">
+        <img src="assets/img/mapa-cobertura-las-fraguas.webp" alt="Mapa de puntos de venta de Las Fraguas en Aguascalientes">
+        <span class="ver">Abrir mapa interactivo ↗</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="marca cond" aria-hidden="true">Las Fraguas</div>
+    <div class="pieinfo"><span>© 2026 Grupo Agroalimentario Las Fraguas</span><a class="pielogo" href="#inicio" aria-label="Las Fraguas, ir arriba"><img src="assets/img/logo.png" alt="Grupo Agroalimentario Las Fraguas"></a><span>Aguascalientes, México</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/524499117676?text=Hola%20Las%20Fraguas%2C%20quiero%20informes" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+(function(){var p=document.querySelector('.galeria .pista');if(!p)return;[].slice.call(p.children).forEach(function(n){var c=n.cloneNode(true);c.alt='';c.setAttribute('aria-hidden','true');p.appendChild(c);});})();
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target;
+  var t='Hola Las Fraguas, soy '+f.nombre.value.trim()+(f.negocio.value.trim()?' de '+f.negocio.value.trim():'')+'. Me interesa: '+f.tipo.value+'.'+(f.mensaje.value.trim()?' '+f.mensaje.value.trim():'');
+  var a=document.createElement('a');a.href='https://wa.me/524499117676?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  document.getElementById('f-nt').textContent='Si WhatsApp no se abrió, escríbenos al 449 911 7676.';
+});
+</script>
+</body>
+</html>
