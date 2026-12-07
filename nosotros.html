@@ -489,10 +489,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
       <span class="label">Quiénes somos</span>
       <div class="arriba">
       <p class="grande">En Las Fraguas nos dedicamos a la producción de carne 100% de cerdo, en granjas propias, con estricto apego a las <b>buenas prácticas pecuarias</b>; sacrificando, despiezando y empacando para <b>garantizar su inocuidad y excelencia</b>.</p>
-      <a class="video" href="https://www.youtube.com/watch?v=jDDxiiD98IU" target="_blank" rel="noopener" aria-label="Ver el video de Las Fraguas en YouTube">
+      <a class="video" href="https://www.youtube.com/watch?v=jDDxiiD98IU" target="_blank" rel="noopener" data-yt="jDDxiiD98IU" aria-label="Reproducir el video de Las Fraguas">
         <img class="logo" src="img/logo.png" alt="">
         <span class="play" aria-hidden="true"></span>
-        <span class="pie"><b>Conoce Las Fraguas</b><span>Ver video ↗</span></span>
+        <span class="pie"><b>Conoce Las Fraguas</b><span>Reproducir video</span></span>
       </a>
       </div>
       <div class="dos">
@@ -605,5 +605,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   </div>
 </footer>
 <a class="wa" href="https://wa.me/524499117676?text=Hola%20Las%20Fraguas%2C%20quiero%20informes" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<style>.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}</style>
+<script>document.querySelectorAll('a.video[data-yt]').forEach(function(a){a.addEventListener('click',function(e){if(a.querySelector('iframe'))return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title='Video Las Fraguas';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;a.appendChild(f);a.removeAttribute('href');});});</script>
 </body>
 </html>
